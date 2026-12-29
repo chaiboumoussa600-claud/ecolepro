@@ -3160,3 +3160,9 @@ textarea:focus-visible {
 .download-help { margin: 8px 0 18px; max-width: 460px; font-size: 14px; line-height: 1.55; color: rgba(255, 255, 255, 0.86); }
 .download-help summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .download-help p { margin-top: 6px; }
+
+/* Vitrine : une seule image, la vraie page Accueil du logiciel */
+.dashboard-image { width: 100%; height: auto; }
+.nav-actions .school-btn i { margin-right: 8px; }
+.footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+@media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; } }
