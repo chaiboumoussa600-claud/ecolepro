@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>ÉcolePro - La solution intelligente pour gérer votre école</title>
+
+    <meta name="description"
+        content="ÉcolePro est la plateforme tout-en-un pour gérer les élèves, enseignants, notes, présences et paiements de votre école. 15 jours d'essai gratuit, sans carte bancaire.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Polices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icônes -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ========================= -->
+    <!-- NAVBAR (hors de "accueil" : reste visible sur toutes les vues) -->
+    <!-- ========================= -->
+
+    <header class="navbar" id="navbar">
+
+        <div class="nav-container">
+
+
+            <!-- LOGO -->
+
+            <a href="#accueil" class="logo">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+
+                <div class="logo-text">
+
+                    <strong>ÉcolePro</strong>
+
+                    <span>
+                        La solution intelligente pour gérer votre école
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- MENU -->
+
+            <nav class="nav-links" id="navLinks">
+
+                <a href="#accueil" class="active" data-nav="accueil">
+                    Accueil
+                </a>
+
+                <a href="#fonctionnalites" data-nav="fonctionnalites">
+                    Fonctionnalités
+                </a>
+
+                <a href="#tarifs" data-nav="tarifs">
+                    Tarifs
+                </a>
+
+                <a href="#apropos" data-nav="apropos">
+                    À propos
+                </a>
+
+                <a href="#contact" data-nav="contact">
+                    Contact
+                </a>
+
+                <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+
+
+                <!-- Boutons dupliqués pour le menu mobile -->
+                <div class="nav-links-mobile-cta">
+
+                    <a href="/telecharger" class="login-btn">
+                        Télécharger pour Windows
+                    </a>
+
+                    <a href="login.html" class="login-btn">
+                        Se connecter
+                    </a>
+
+                    <a href="signup.html" class="school-btn">
+                        Créer mon école
+                    </a>
+
+                </div>
+
+            </nav>
+
+
+            <!-- BUTTONS -->
+
+            <div class="nav-actions">
+
+                <a href="login.html" class="login-btn">
+                    Se connecter
+                </a>
+
+                <a href="signup.html" class="school-btn">
+                    Créer mon école
+                </a>
+
+            </div>
+
+
+            <!-- MOBILE MENU -->
+
+            <button class="mobile-menu" id="mobileMenuBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+
+        </div>
+
+    </header>
+
+
+    <section class="hero" id="accueil">
+
+
+        <!-- BACKGROUND IMAGE -->
+        <div class="hero-background"></div>
+
+        <!-- OVERLAY -->
+        <div class="overlay"></div>
+
+
+        <!-- ========================= -->
+        <!-- MAIN HERO CONTENT -->
+        <!-- ========================= -->
+
+        <div class="hero-container">
+
+
+            <!-- LEFT SIDE -->
+
+            <div class="hero-content">
+
+
+                <!-- TRIAL BADGE -->
+
+                <div class="trial-badge">
+
+                    <i class="fa-solid fa-gift"></i>
+
+                    <span>
+                        15 jours d'essai gratuit
+                    </span>
+
+                </div>
+
+
+
+                <!-- TITLE -->
+
+                <h1>
+
+                    Gérez votre école
+
+                    <br>
+
+                    en toute
+
+                    <span>
+                        simplicité
+                    </span>
+
+                </h1>
+
+
+
+                <!-- DESCRIPTION -->
+
+                <p class="hero-description">
+
+                    <span>ÉcolePro</span> est la plateforme tout-en-un
+                    pour gérer les élèves, enseignants, notes,
+                    présences, paiements et bien plus encore.
+
+                    <br><br>
+
+                    Concentrez-vous sur l'essentiel,
+                    nous nous occupons du reste.
+
+                </p>
+
+
+
+                <!-- BUTTONS -->
+
+                <div class="hero-buttons">
+
+                    <!-- /telecharger renvoie au fichier .exe : adresse à régler dans vercel.json -->
+                    <a href="/telecharger" class="main-button download-button">
+
+                        <i class="fa-brands fa-windows" aria-hidden="true"></i>
+                        Télécharger pour Windows
+
+                    </a>
+
+
+                    <a href="signup.html" class="demo-button">
+
+                        Créer mon école gratuitement
+
+                    </a>
+
+
+                    <a href="#fonctionnalites" class="demo-button">
+
+                        <span class="play-icon">
+
+                            <i class="fa-solid fa-play"></i>
+
+                        </span>
+
+                        Voir les fonctionnalités
+
+                    </a>
+
+                </div>
+
+
+
+                <p class="download-note">
+                    Version 1.2.1, 106 Mo. Pour PC avec Windows 10 ou 11 (64 bits).
+                    Le logiciel marche ensuite sans Internet.
+                </p>
+
+                <details class="download-help">
+                    <summary>Windows affiche un avertissement ?</summary>
+                    <p>C'est normal pour un nouveau logiciel. Si vous l'avez téléchargé ici, cliquez sur
+                    « Informations complémentaires », puis « Exécuter quand même ».</p>
+                </details>
+
+
+
+                <!-- TRUST ITEMS -->
+
+                <div class="trust-items">
+
+
+                    <div class="trust-item">
+
+                        <div class="trust-icon">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                        </div>
+
+                        <span>
+                            15 jours gratuits sans engagement
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="trust-item">
+
+                        <div class="trust-icon">
+
+                            <i class="fa-solid fa-credit-card"></i>
+
+                        </div>
+
+                        <span>
+                            Sans carte bancaire
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="trust-item">
+
+                        <div class="trust-icon">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                        </div>
+
+                        <span>
+                            Annulation à tout moment
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ========================= -->
+            <!-- RIGHT SIDE -->
+            <!-- ========================= -->
+
+            <div class="hero-visual">
+
+
+                <!-- DASHBOARD IMAGE -->
+
+                <div class="dashboard-frame">
+
+                    <picture>
+                        <source srcset="images/dashboard.webp" type="image/webp">
+                        <img
+                            src="images/dashboard.png"
+                            alt="Dashboard ÉcolePro"
+                            class="dashboard-image"
+                            width="11" height="450"
+                            loading="eager">
+                    </picture>
+
+                </div>
+
+
+
+                <!-- PHONE IMAGE -->
+
+                <div class="phone-frame">
+
+                    <picture>
+                        <source srcset="images/phone.webp" type="image/webp">
+                        <img
+                            src="images/phone.png"
+                            alt="Application mobile ÉcolePro"
+                            class="phone-image"
+                            width="300" height="350"
+                            loading="eager">
+                    </picture>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ========================= -->
+        <!-- BOTTOM FEATURES -->
+        <!-- ========================= -->
+
+        <div class="bottom-features">
+
+
+            <div class="bottom-feature">
+
+
+                <div class="feature-circle">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>Sécurisé</h3>
+
+                    <p>
+                        Vos données sont protégées
+                        par un accès personnel.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="bottom-feature">
+
+
+                <div class="feature-circle">
+
+                    <i class="fa-solid fa-cloud"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>Accessible partout</h3>
+
+                    <p>
+                        Accédez à votre école depuis
+                        n'importe quel appareil.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="bottom-feature">
+
+
+                <div class="feature-circle">
+
+                    <i class="fa-solid fa-headphones"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>Support réactif</h3>
+
+                    <p>
+                        Notre équipe est disponible
+                        pour vous aider.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="bottom-feature">
+
+
+                <div class="feature-circle">
+
+                    <i class="fa-solid fa-chart-simple"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>Mises à jour régulières</h3>
+
+                    <p>
+                        De nouvelles fonctionnalités
+                        chaque mois.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="bottom-feature last-feature">
+
+
+                <div class="feature-circle purple">
+
+                    <i class="fa-solid fa-users"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>Pensé pour le Niger</h3>
+
+                    <p>
+                        Francs CFA, Mobile Money et reçus numérotés.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- FONCTIONNALITÉS -->
+    <!-- ========================= -->
+
+    <section class="section" id="fonctionnalites">
+        <div class="section-inner">
+
+            <div class="section-header reveal">
+                <h2>Tout ce dont votre école a besoin, au même endroit</h2>
+                <p>Élèves, enseignants, notes, présences et paiements : arrêtez de jongler entre les cahiers, les tableurs et les groupes WhatsApp.</p>
+            </div>
+
+            <div class="features-grid reveal-stagger">
+
+                <div class="feature-panel">
+                    <div class="feature-circle">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <h3>Gestion des élèves</h3>
+                    <p>Inscriptions, dossiers complets et historique scolaire centralisés, école après école, année après année.</p>
+                </div>
+
+                <div class="feature-panel">
+                    <div class="feature-circle">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                    <h3>Gestion des enseignants</h3>
+                    <p>Emplois du temps, matières enseignées et suivi de chaque professeur dans une vue claire et à jour.</p>
+                </div>
+
+                <div class="feature-panel">
+                    <div class="feature-circle purple">
+                        <i class="fa-solid fa-file-lines"></i>
+                    </div>
+                    <h3>Notes &amp; bulletins</h3>
+                    <p>Saisie des notes par matière et génération automatique des bulletins, prêts à imprimer ou partager.</p>
+                </div>
+
+                <div class="feature-panel">
+                    <div class="feature-circle">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <h3>Présences</h3>
+                    <p>Suivi quotidien des absences et des retards, par classe et par élève.</p>
+                </div>
+
+                <div class="feature-panel">
+                    <div class="feature-circle">
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                    </div>
+                    <h3>Paiements &amp; finances</h3>
+                    <p>Frais de scolarité, reçus générés automatiquement et suivi des impayés en un coup d'œil.</p>
+                </div>
+
+                <div class="feature-panel">
+                    <div class="feature-circle purple">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3>Rapports &amp; statistiques</h3>
+                    <p>Une vue d'ensemble claire de la performance de votre école, pour décider avec de vrais chiffres.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- TARIFS -->
+    <!-- ========================= -->
+
+    <section class="section section--tinted" id="tarifs">
+        <div class="section-inner">
+
+            <div class="section-header center reveal">
+                <h2>Un abonnement adapté à la taille de votre école</h2>
+                <p>15 jours d'essai gratuit sur n'importe quel plan. Changez ou annulez à tout moment depuis votre espace.</p>
+            </div>
+
+            <div class="pricing-grid reveal-stagger">
+
+                <div class="price-card">
+                    <h3>Starter</h3>
+                    <p class="price-audience">Pour les petites écoles</p>
+                    <div class="price-amount">10000 FCFA <span>/ mois</span></div>
+                    <p class="price-note">Jusqu'à 200 élèves</p>
+                    <ul class="price-features">
+                        <li><i class="fa-solid fa-check"></i> Gestion des élèves</li>
+                        <li><i class="fa-solid fa-check"></i> Gestion des enseignants</li>
+                        <li><i class="fa-solid fa-check"></i> Paiements &amp; reçus</li>
+                        <li><i class="fa-solid fa-check"></i> Notes</li>
+                    </ul>
+                    <a href="signup.html" class="price-cta">Choisir Starter</a>
+                </div>
+
+                <div class="price-card price-card--featured">
+                    <div class="price-badge">
+                        <i class="fa-solid fa-star"></i>
+                        Recommandé
+                    </div>
+                    <h3>Pro</h3>
+                    <p class="price-audience">Le plan le plus populaire</p>
+                    <div class="price-amount">15000 FCFA <span>/ mois</span></div>
+                    <p class="price-note">Jusqu'à 1 000 élèves</p>
+                    <ul class="price-features">
+                        <li><i class="fa-solid fa-check"></i> Toutes les fonctionnalités Starter</li>
+                        <li><i class="fa-solid fa-check"></i> Bulletins automatiques</li>
+                        <li><i class="fa-solid fa-check"></i> Présences &amp; rapports</li>
+                        <li><i class="fa-solid fa-check"></i> Gestion financière</li>
+                        <li><i class="fa-solid fa-check"></i> Support prioritaire</li>
+                    </ul>
+                    <a href="signup.html" class="price-cta">Choisir Pro</a>
+                </div>
+
+                <div class="price-card">
+                    <h3>Premium</h3>
+                    <p class="price-audience">Pour les grandes écoles</p>
+                    <div class="price-amount">20000 FCFA <span>/ mois</span></div>
+                    <p class="price-note">Plus de 1 000 élèves</p>
+                    <ul class="price-features">
+                        <li><i class="fa-solid fa-check"></i> Toutes les fonctionnalités</li>
+                        <li><i class="fa-solid fa-check"></i> Support prioritaire</li>
+                        <li><i class="fa-solid fa-check"></i> Fonctionnalités avancées</li>
+                        <li><i class="fa-solid fa-check"></i> Accompagnement dédié</li>
+                    </ul>
+                    <a href="signup.html" class="price-cta">Choisir Premium</a>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- À PROPOS -->
+    <!-- ========================= -->
+
+    <section class="section" id="apropos">
+        <div class="section-inner">
+
+            <div class="about-grid">
+
+                <div class="about-text reveal">
+                    <div class="section-header" style="margin-bottom: 26px;">
+                        <h2>Conçu pour les écoles d'Afrique de l'Ouest</h2>
+                    </div>
+                    <p>
+                        ÉcolePro est né d'un constat simple : la plupart des écoles gèrent encore
+                        leurs élèves, leurs notes et leurs paiements sur papier ou dans des
+                        tableurs dispersés. Chaque rentrée, les mêmes tâches recommencent à zéro.
+                    </p>
+                    <p>
+                        Notre équipe construit une plateforme pensée pour les réalités du terrain :
+                        connexions parfois instables, paiements en Mobile Money, et directeurs qui
+                        n'ont pas le temps d'apprendre un logiciel compliqué.
+                    </p>
+                    <p>
+                        Notre but : que les écoles passent moins de temps sur l'administratif et plus de temps auprès des élèves.
+                    </p>
+                </div>
+
+                <div class="about-stats reveal-stagger">
+                    <div class="stat-card">
+                        <div class="stat-number" data-count="15">0</div>
+                        <div class="stat-label">Jours d'essai gratuit</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-count="0" data-suffix=" FCFA">0 FCFA</div>
+                        <div class="stat-label">Pour commencer</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- CONTACT -->
+    <!-- ========================= -->
+
+    <section class="section" id="contact">
+        <div class="section-inner">
+
+            <div class="section-header reveal">
+                <h2>Une question ? Parlons-en</h2>
+                <p>Écrivez-nous : nous vous répondons du lundi au samedi.</p>
+            </div>
+
+            <div class="contact-grid">
+
+                <div class="contact-info-list reveal">
+
+                    <div class="contact-info-item">
+                        <div class="feature-circle">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>contact@ecolepro.africa</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="feature-circle purple">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h4>Adresse</h4>
+                            <p>Niamey, Niger</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- FOOTER -->
+    <!-- ========================= -->
+
+    <footer class="site-footer">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+
+                <a href="#accueil" class="logo">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <div class="logo-text">
+                        <strong>ÉcolePro</strong>
+                    </div>
+                </a>
+
+                <p>La plateforme tout-en-un pour gérer les élèves, enseignants, notes, présences et paiements de votre école.</p>
+
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+
+            </div>
+
+            <div class="footer-col">
+                <h5>Produit</h5>
+                <ul>
+                    <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+                    <li><a href="#tarifs">Tarifs</a></li>
+                    <li><a href="/telecharger">Télécharger pour Windows</a></li>
+                    <li><a href="signup.html">Essai gratuit</a></li>
+                    <li><a href="login.html">Connexion</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h5>Ressources</h5>
+                <ul>
+                    <li><a href="#apropos">À propos</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h5>Légal</h5>
+                <ul>
+                    <li><a href="#">Conditions d'utilisation</a></li>
+                    <li><a href="#">Confidentialité</a></li>
+                    <li><a href="#">Mentions légales</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 ÉcolePro. Tous droits réservés.</span>
+            <span>Conçu pour les écoles d'Afrique de l'Ouest</span>
+        </div>
+
+    </footer>
+
+
+    <!-- BOUTON RETOUR EN HAUT -->
+    <button class="back-to-top" id="backToTop" aria-label="Retour en haut">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>

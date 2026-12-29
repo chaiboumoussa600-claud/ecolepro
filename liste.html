@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- Thème clair / sombre posé avant l'affichage (pas de flash) — voir theme.js -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("ecolepro_theme");
+                if (t !== "light" && t !== "dark") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+        })();
+    </script>
+
+    <title>Liste de classe - ÉcolePro</title>
+    <meta name="description" content="Liste de classe : appel, absences, retards et notes, sur téléphone, même hors connexion.">
+
+    <!-- Application installable (PWA) -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#4b2fa8">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="ÉcolePro">
+    <link rel="apple-touch-icon" href="images/icon-180.png">
+    <link rel="icon" type="image/png" href="images/icon-192.png">
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="theme-cahier.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+</head>
+
+<body class="dashboard-body roster-body">
+
+    <!-- ========================= -->
+    <!-- EN-TÊTE -->
+    <!-- ========================= -->
+
+    <header class="roster-top">
+        <a class="roster-back" href="dashboard.html" title="Retour à ÉcolePro" aria-label="Retour à ÉcolePro">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </a>
+        <div class="roster-title">
+            <strong>Liste de classe</strong>
+            <span id="rosterSchool">ÉcolePro</span>
+        </div>
+        <span class="roster-sync" id="syncBadge" title="État de la synchronisation">
+            <i class="fa-solid fa-circle-check"></i><span>À jour</span>
+        </span>
+        <button class="roster-icon-btn" type="button" data-theme-toggle aria-label="Changer de thème"><i class="fa-solid fa-moon"></i></button>
+        <button class="roster-icon-btn" type="button" id="installBtn" style="display:none;" title="Installer l'application" aria-label="Installer l'application"><i class="fa-solid fa-download"></i></button>
+    </header>
+
+    <main class="roster-main">
+
+        <!-- CLASSE + MODE -->
+        <section class="roster-controls">
+            <div class="roster-class-row">
+                <select id="classSelect" aria-label="Classe">
+                    <option value="">Choisir une classe...</option>
+                </select>
+                <div class="roster-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="searchInput" placeholder="Rechercher un élève" autocomplete="off">
+                </div>
+            </div>
+
+            <div class="roster-modes" role="tablist">
+                <button type="button" class="roster-mode active" data-mode="call" role="tab"><i class="fa-solid fa-clipboard-user"></i> Appel</button>
+                <button type="button" class="roster-mode" data-mode="grades" role="tab"><i class="fa-solid fa-pen-to-square"></i> Notes</button>
+            </div>
+
+            <!-- Réglages du mode Appel -->
+            <div class="roster-settings" data-for="call">
+                <div class="roster-field">
+                    <label for="callDate">Date de l'appel</label>
+                    <input type="date" id="callDate">
+                </div>
+                <button type="button" class="btn-outline" id="allPresentBtn"><i class="fa-solid fa-check-double"></i> Tous présents</button>
+            </div>
+
+            <!-- Réglages du mode Notes -->
+            <div class="roster-settings" data-for="grades" hidden>
+                <div class="roster-field roster-field-wide">
+                    <label for="gradeSubject">Matière</label>
+                    <input type="text" id="gradeSubject" list="subjectList" placeholder="Ex. Mathématiques" autocomplete="off">
+                    <datalist id="subjectList"></datalist>
+                </div>
+                <div class="roster-field">
+                    <label for="gradePeriod">Période</label>
+                    <select id="gradePeriod">
+                        <option value="1er Trimestre">1er Trimestre</option>
+                        <option value="2ème Trimestre">2ème Trimestre</option>
+                        <option value="3ème Trimestre">3ème Trimestre</option>
+                    </select>
+                </div>
+                <div class="roster-field">
+                    <label for="gradeType">Type</label>
+                    <select id="gradeType">
+                        <option value="Devoir">Devoir</option>
+                        <option value="Composition">Composition</option>
+                        <option value="Interrogation">Interrogation</option>
+                    </select>
+                </div>
+                <div class="roster-field roster-field-wide">
+                    <label for="gradeEvalName">Évaluation</label>
+                    <input type="text" id="gradeEvalName" list="evalList" placeholder="Ex. Devoir N°1" autocomplete="off">
+                    <datalist id="evalList"></datalist>
+                </div>
+                <div class="roster-field roster-field-small">
+                    <label for="gradeCoef">Coef.</label>
+                    <input type="number" id="gradeCoef" min="0.5" step="0.5" value="1" inputmode="decimal">
+                </div>
+                <button type="button" class="btn-primary" id="openEvalBtn"><i class="fa-solid fa-arrow-right"></i> Ouvrir</button>
+            </div>
+
+            <div class="roster-banner" id="rosterBanner" style="display:none;"></div>
+        </section>
+
+        <!-- LA LISTE -->
+        <section class="roster-sheet" id="rosterSheet">
+            <div class="roster-sheet-head" id="sheetHead" style="display:none;">
+                <span class="roster-sheet-title" id="sheetTitle">—</span>
+                <span class="roster-sheet-meta" id="sheetMeta"></span>
+            </div>
+            <ol class="roster-list" id="rosterList">
+                <li class="roster-empty">
+                    <i class="fa-solid fa-users"></i>
+                    <strong>Choisissez une classe</strong>
+                    <span>La liste des élèves s'affichera ici, pour faire l'appel ou saisir les notes.</span>
+                </li>
+            </ol>
+        </section>
+
+    </main>
+
+    <!-- BARRE D'ENREGISTREMENT -->
+    <footer class="roster-bottom" id="rosterBottom" style="display:none;">
+        <div class="roster-counts" id="rosterCounts"></div>
+        <button type="button" class="btn-primary" id="saveBtn"><i class="fa-solid fa-floppy-disk"></i> Enregistrer</button>
+    </footer>
+
+    <!-- Petite fenêtre : motif d'absence / retard -->
+    <div class="modal-overlay" id="reasonModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="reasonTitle">Absence</h3>
+                <button class="modal-close-btn" type="button" id="reasonCloseBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <label class="roster-check"><input type="checkbox" id="reasonJustified"> Absence / retard justifié(e)</label>
+                <div class="settings-group" style="margin-top:12px;">
+                    <label for="reasonText">Motif (facultatif)</label>
+                    <input type="text" id="reasonText" placeholder="Ex. maladie, rendez-vous médical..." style="padding:11px 13px; border:1.5px solid var(--db-border);">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline" type="button" id="reasonCancelBtn">Annuler</button>
+                <button class="btn-primary" type="button" id="reasonOkBtn"><i class="fa-solid fa-check"></i> Valider</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="theme.js"></script>
+    <script src="offline-db.js"></script>
+    <script src="supabase-client.js"></script>
+    <script src="school-utils.js"></script>
+    <script src="liste.js"></script>
+</body>
+
+</html>

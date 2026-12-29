@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Thème clair / sombre posé avant l'affichage (pas de flash) — voir theme.js -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("ecolepro_theme");
+                if (t !== "light" && t !== "dark") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+        })();
+    </script>
+    <title>Espace parent - ÉcolePro</title>
+    <meta name="description" content="Suivi de la scolarité de votre enfant : notes, absences, paiements.">
+    <meta name="robots" content="noindex">
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="theme-cahier.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+</head>
+
+<body class="dashboard-body">
+
+    <div class="parent-page">
+
+        <header class="parent-header">
+            <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div>
+                <strong>École<span>Pro</span></strong>
+                <small id="ppSchoolName">Espace parent</small>
+            </div>
+            <button class="dash-icon-btn parent-theme-btn" type="button" data-theme-toggle aria-label="Changer de thème"><i class="fa-solid fa-moon"></i></button>
+        </header>
+
+        <!-- CONNEXION PAR CODE -->
+        <div class="settings-card parent-login" id="ppLogin">
+            <h2><i class="fa-solid fa-key"></i> Espace parent</h2>
+            <p class="settings-desc">Saisissez le code d'accès remis par l'école (10 caractères, sur la fiche d'accès de votre enfant).</p>
+            <form id="ppForm">
+                <div class="settings-group">
+                    <label for="ppCode">Code d'accès</label>
+                    <input type="text" id="ppCode" class="parent-code-input" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ex. K7QM-2XPA-9R" required>
+                </div>
+                <button type="submit" class="btn-primary qn-big-btn" id="ppSubmit"><i class="fa-solid fa-right-to-bracket"></i> Accéder</button>
+                <div class="settings-msg" id="ppMsg"></div>
+            </form>
+        </div>
+
+        <!-- CONTENU -->
+        <div id="ppContent" style="display:none;">
+
+            <div class="student-profile-card parent-student">
+                <div class="student-profile-left">
+                    <div class="student-avatar-lg" id="ppAvatar">--</div>
+                    <div>
+                        <div class="student-profile-name"><h2 id="ppName">—</h2></div>
+                        <div class="student-profile-matricule"><span id="ppClass">—</span> · Matricule <span id="ppMatricule">—</span></div>
+                    </div>
+                </div>
+                <button type="button" class="btn-outline" id="ppLogout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Quitter</button>
+            </div>
+
+            <div class="student-stats-row">
+                <div class="student-stat-box">
+                    <div class="icon" style="background:linear-gradient(135deg,#ffbb3d,#f59e0c);"><i class="fa-solid fa-sack-dollar"></i></div>
+                    <div><div class="value" id="ppBalance">—</div><div class="label" id="ppBalanceLabel">Reste à payer</div></div>
+                </div>
+                <div class="student-stat-box">
+                    <div class="icon" style="background:linear-gradient(135deg,#6a4fd0,#4b2fa8);"><i class="fa-solid fa-chart-line"></i></div>
+                    <div><div class="value" id="ppAverage">—</div><div class="label">Moyenne (année)</div></div>
+                </div>
+                <div class="student-stat-box">
+                    <div class="icon" style="background:linear-gradient(135deg,#34c266,#17a34a);"><i class="fa-solid fa-calendar-check"></i></div>
+                    <div><div class="value" id="ppAttendance">—</div><div class="label" id="ppAttendanceLabel">Présence (année)</div></div>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <h2><i class="fa-solid fa-sack-dollar"></i> Frais et paiements — <span id="ppYear"></span></h2>
+                <div class="side-list" id="ppFees"></div>
+                <h4 style="margin:18px 0 6px;">Paiements reçus</h4>
+                <div class="side-list" id="ppPayments"></div>
+            </div>
+
+            <div class="settings-card">
+                <h2><i class="fa-solid fa-award"></i> Bulletins</h2>
+                <div class="side-list" id="ppCards"></div>
+            </div>
+
+            <div class="settings-card">
+                <h2><i class="fa-solid fa-file-lines"></i> Moyennes par matière (année en cours)</h2>
+                <div class="report-bars" id="ppSubjects"></div>
+                <h4 style="margin:18px 0 6px;">Dernières notes</h4>
+                <div class="side-list" id="ppGrades"></div>
+            </div>
+
+            <div class="settings-card">
+                <h2><i class="fa-solid fa-calendar-xmark"></i> Absences et retards (année en cours)</h2>
+                <div class="side-list" id="ppAbsences"></div>
+            </div>
+
+            <p class="settings-hint" style="text-align:center; margin:18px 0 30px;">Informations en lecture seule. Pour toute question, contactez l'école<span id="ppSchoolPhone"></span>.</p>
+        </div>
+
+    </div>
+
+    <script src="theme.js"></script>
+    <script src="supabase-client.js"></script>
+    <script src="bulletin-utils.js"></script>
+    <script src="school-utils.js"></script>
+    <script src="parent.js"></script>
+</body>
+
+</html>

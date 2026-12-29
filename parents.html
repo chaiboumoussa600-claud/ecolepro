@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Thème clair / sombre posé avant l'affichage (pas de flash) — voir theme.js -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("ecolepro_theme");
+                if (t !== "light" && t !== "dark") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+        })();
+    </script>
+
+    <title>Parents - ÉcolePro</title>
+    <meta name="description" content="Parents et tuteurs des élèves de votre établissement.">
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="theme-cahier.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dash-overlay" id="dashOverlay"></div>
+
+    <div class="dash-layout">
+
+        <!-- ========================= -->
+        <!-- SIDEBAR -->
+        <!-- ========================= -->
+
+        <aside class="dash-sidebar" id="dashSidebar">
+            <script>
+                if (localStorage.getItem("ecolepro_sidebar_collapsed") === "1") {
+                    document.getElementById("dashSidebar").classList.add("collapsed", "no-transition");
+                }
+            </script>
+
+            <div class="dash-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">
+                    <strong>École<span>Pro</span></strong>
+                    <small>La solution intelligente pour gérer votre école</small>
+                </div>
+            </div>
+
+            <button class="collapse-btn" id="collapseBtn">
+                <i class="fa-solid fa-angles-left"></i>
+                <span>Réduire</span>
+            </button>
+            <button class="theme-toggle" id="themeToggleBtn" type="button" data-theme-toggle aria-pressed="false">
+                <i class="fa-solid fa-moon"></i>
+                <span>Mode sombre</span>
+            </button>
+
+            <div class="menu-label">Menu</div>
+
+            <nav class="dash-nav">
+                <a href="dashboard.html"><i class="fa-solid fa-gauge"></i><span class="nav-label"> Tableau de bord</span></a>
+                <a href="classes.html"><i class="fa-solid fa-school"></i><span class="nav-label"> Classes</span></a>
+                <a href="students.html"><i class="fa-solid fa-user-graduate"></i><span class="nav-label"> Élèves</span></a>
+                <a href="payments.html"><i class="fa-solid fa-credit-card"></i><span class="nav-label"> Paiements</span></a>
+                <a href="attendance.html"><i class="fa-solid fa-calendar-check"></i><span class="nav-label"> Présences</span></a>
+                <a href="liste.html"><i class="fa-solid fa-clipboard-user"></i><span class="nav-label"> Liste de classe</span></a>
+                <a href="notes.html"><i class="fa-solid fa-file-lines"></i><span class="nav-label"> Notes</span></a>
+                <a href="teachers.html"><i class="fa-solid fa-chalkboard-user"></i><span class="nav-label"> Enseignants</span></a>
+                <a href="parents.html" class="active"><i class="fa-solid fa-people-roof"></i><span class="nav-label"> Parents</span></a>
+                <a href="bulletins.html"><i class="fa-solid fa-award"></i><span class="nav-label"> Bulletins</span></a>
+                <a href="reports.html"><i class="fa-solid fa-chart-column"></i><span class="nav-label"> Rapports</span></a>
+                <a href="settings.html"><i class="fa-solid fa-gear"></i><span class="nav-label"> Paramètres</span></a>
+            </nav>
+
+            <div class="dash-user-card">
+                <div class="dash-user-avatar" id="sidebarAvatar">--</div>
+                <div class="dash-user-info">
+                    <strong id="sidebarName">Chargement...</strong>
+                    <span>Administrateur</span>
+                    <div class="dash-user-status">En ligne</div>
+                </div>
+            </div>
+
+
+            <button class="sidebar-logout" id="sidebarLogoutBtn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Se déconnecter</span>
+            </button>
+
+        </aside>
+
+        <!-- ========================= -->
+        <!-- CONTENU PRINCIPAL -->
+        <!-- ========================= -->
+
+        <div class="dash-main">
+
+
+            <header class="dash-header">
+                <div class="dash-header-left">
+                    <button class="dash-menu-toggle" id="dashMenuToggle" aria-label="Ouvrir le menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h1>Parents</h1>
+                </div>
+            </header>
+
+            <div class="dash-content">
+
+                <div class="page-header">
+                    <div>
+                        <h1>Parents</h1>
+                        <p>Parents et tuteurs des élèves de votre établissement</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <button class="btn-outline" id="exportBtn">
+                            <i class="fa-solid fa-download"></i> Exporter
+                        </button>
+                        <button class="btn-outline" id="syncFromStudentsBtn" title="Crée une fiche parent pour chaque téléphone parent saisi sur les fiches élèves">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Créer depuis les fiches élèves
+                        </button>
+                        <button class="btn-primary" id="addParentBtn">
+                            <i class="fa-solid fa-plus"></i> Ajouter un parent
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STATS -->
+                <section class="stats-row-5">
+                    <div class="mini-kpi">
+                        <div class="mini-kpi-icon" style="background:linear-gradient(135deg,#6a4fd0,#4b2fa8);"><i class="fa-solid fa-people-roof"></i></div>
+                        <div>
+                            <div class="mini-kpi-label">Total parents</div>
+                            <div class="mini-kpi-value" id="statTotal">—</div>
+                        </div>
+                    </div>
+                    <div class="mini-kpi">
+                        <div class="mini-kpi-icon" style="background:linear-gradient(135deg,#34c266,#17a34a);"><i class="fa-solid fa-children"></i></div>
+                        <div>
+                            <div class="mini-kpi-label">Élèves rattachés</div>
+                            <div class="mini-kpi-value" id="statLinked">—</div>
+                            <div class="mini-kpi-sub" id="statLinkedPct"></div>
+                        </div>
+                    </div>
+                    <div class="mini-kpi">
+                        <div class="mini-kpi-icon" style="background:linear-gradient(135deg,#ffbb3d,#f59e0c);"><i class="fa-solid fa-user-slash"></i></div>
+                        <div>
+                            <div class="mini-kpi-label">Élèves sans parent</div>
+                            <div class="mini-kpi-value" id="statOrphans">—</div>
+                        </div>
+                    </div>
+                    <div class="mini-kpi">
+                        <div class="mini-kpi-icon" style="background:linear-gradient(135deg,#8b6cf0,#6d4fd1);"><i class="fa-solid fa-users"></i></div>
+                        <div>
+                            <div class="mini-kpi-label">Plusieurs enfants</div>
+                            <div class="mini-kpi-value" id="statMulti">—</div>
+                        </div>
+                    </div>
+                    <div class="mini-kpi">
+                        <div class="mini-kpi-icon" style="background:linear-gradient(135deg,#ff6b6b,#ef4444);"><i class="fa-solid fa-user-xmark"></i></div>
+                        <div>
+                            <div class="mini-kpi-label">Inactifs</div>
+                            <div class="mini-kpi-value" id="statInactive">—</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FILTRES -->
+                <div class="filters-bar">
+                    <div class="search-input">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput" placeholder="Rechercher un parent, téléphone, enfant...">
+                    </div>
+                    <select id="filterClass">
+                        <option value="">Toutes les classes</option>
+                    </select>
+                    <select id="filterStatus">
+                        <option value="">Tous les statuts</option>
+                        <option value="actif">Actif</option>
+                        <option value="inactif">Inactif</option>
+                    </select>
+                    <button class="btn-outline" id="resetFiltersBtn">
+                        <i class="fa-solid fa-rotate-left"></i> Réinitialiser
+                    </button>
+                </div>
+
+                <!-- TABLEAU -->
+                <div class="students-table-wrap">
+                    <table class="students-table">
+                        <thead>
+                            <tr>
+                                <th>Parent / tuteur</th>
+                                <th>Téléphone</th>
+                                <th>Email</th>
+                                <th>Profession</th>
+                                <th>Enfants</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="parentsTableBody">
+                            <tr>
+                                <td colspan="7">
+                                    <div class="table-loading-state">
+                                        <i class="fa-solid fa-spinner fa-spin"></i> Chargement des parents...
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="table-footer-bar">
+                        <span id="tableSummary">—</span>
+                        <div class="pagination" id="paginationControls"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- MODALE : AJOUTER / MODIFIER UN PARENT -->
+    <!-- ========================= -->
+
+    <div class="modal-overlay" id="parentModal">
+        <div class="modal-box modal-wide">
+            <div class="modal-header">
+                <h3 id="parentModalTitle">Ajouter un parent</h3>
+                <button class="modal-close-btn" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="parentForm">
+                    <div class="settings-form-row">
+                        <div class="settings-group">
+                            <label for="pFirstName">Prénom</label>
+                            <input type="text" id="pFirstName" required>
+                        </div>
+                        <div class="settings-group">
+                            <label for="pLastName">Nom</label>
+                            <input type="text" id="pLastName" required>
+                        </div>
+                    </div>
+                    <div class="settings-form-row">
+                        <div class="settings-group">
+                            <label for="pSex">Sexe</label>
+                            <select id="pSex">
+                                <option value="">—</option>
+                                <option value="M">Masculin</option>
+                                <option value="F">Féminin</option>
+                            </select>
+                        </div>
+                        <div class="settings-group">
+                            <label for="pProfession">Profession</label>
+                            <input type="text" id="pProfession">
+                        </div>
+                    </div>
+                    <div class="settings-form-row">
+                        <div class="settings-group">
+                            <label for="pPhone">Téléphone</label>
+                            <input type="tel" id="pPhone">
+                        </div>
+                        <div class="settings-group">
+                            <label for="pPhone2">Téléphone 2</label>
+                            <input type="tel" id="pPhone2">
+                        </div>
+                    </div>
+                    <div class="settings-form-row">
+                        <div class="settings-group">
+                            <label for="pEmail">Email</label>
+                            <input type="email" id="pEmail">
+                        </div>
+                        <div class="settings-group">
+                            <label for="pStatus">Statut</label>
+                            <select id="pStatus">
+                                <option value="actif">Actif</option>
+                                <option value="inactif">Inactif</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <label for="pAddress">Adresse</label>
+                        <input type="text" id="pAddress">
+                    </div>
+                    <div class="settings-group">
+                        <label for="pNotes">Notes internes</label>
+                        <textarea id="pNotes" placeholder="Ex. préfère être contacté(e) le soir"></textarea>
+                    </div>
+
+                    <div class="settings-divider"></div>
+
+                    <h4 style="margin-bottom:10px;">Enfants rattachés</h4>
+                    <div class="link-list" id="childrenList"></div>
+
+                    <div class="link-row">
+                        <div class="settings-group" style="margin-bottom:0;">
+                            <label for="childSearch">Ajouter un enfant</label>
+                            <input type="text" id="childSearch" list="studentsDatalist" placeholder="Tapez le nom ou le matricule...">
+                            <datalist id="studentsDatalist"></datalist>
+                        </div>
+                        <div class="settings-group" style="margin-bottom:0;">
+                            <label for="childRelationship">Lien</label>
+                            <select id="childRelationship">
+                                <option value="Père">Père</option>
+                                <option value="Mère">Mère</option>
+                                <option value="Tuteur">Tuteur</option>
+                                <option value="Tutrice">Tutrice</option>
+                                <option value="Grand-parent">Grand-parent</option>
+                                <option value="Oncle / Tante">Oncle / Tante</option>
+                                <option value="Frère / Sœur">Frère / Sœur</option>
+                                <option value="Autre">Autre</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn-outline" id="addChildBtn"><i class="fa-solid fa-plus"></i> Ajouter</button>
+                    </div>
+
+                    <div class="settings-msg" id="parentMsg" style="margin-top:14px;"></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline" id="cancelModalBtn">Annuler</button>
+                <button class="btn-primary" id="submitParentBtn" form="parentForm">
+                    <i class="fa-solid fa-check"></i> Enregistrer
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="theme.js"></script>
+    <script src="offline-db.js"></script>
+    <script src="supabase-client.js"></script>
+    <script src="app-router.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="school-utils.js"></script>
+    <script src="parents.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Thème clair / sombre posé avant l'affichage (pas de flash) — voir theme.js -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("ecolepro_theme");
+                if (t !== "light" && t !== "dark") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+        })();
+    </script>
+    <title>Reçu de paiement - ÉcolePro</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="theme-cahier.css">
+    <!-- dashboard.css fixe la page au format carte (CR80) pour student-card.html :
+         le reçu s'imprime, lui, sur une feuille A4 (moitié haute). -->
+    <style>
+        @media print {
+            @page { size: A4 portrait; margin: 12mm; }
+            body.dashboard-body { background: white; }
+        }
+        .receipt-doc { max-width: 640px; margin: 0 auto; }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+</head>
+
+<body class="dashboard-body">
+
+    <div class="bulletin-page">
+
+        <div class="settings-loading" id="rLoading"><i class="fa-solid fa-spinner fa-spin"></i> Chargement...</div>
+
+        <div id="bContent" style="display:none;">
+
+            <div class="card-preview-toolbar bulletin-toolbar">
+                <a href="payments.html" class="btn-outline"><i class="fa-solid fa-arrow-left"></i> Paiements</a>
+                <span class="bulletin-batch-info" id="rNewInfo" style="display:none;"><i class="fa-solid fa-circle-check"></i> Paiement enregistré</span>
+                <button class="btn-primary" id="printBtn"><i class="fa-solid fa-print"></i> Imprimer</button>
+            </div>
+
+            <div class="bulletin-doc receipt-doc">
+
+                <div class="bulletin-doc-header">
+                    <div class="school-block">
+                        <div class="school-logo"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <div>
+                            <div class="school-name" id="rSchoolName">École</div>
+                            <div class="school-meta" id="rSchoolMeta">—</div>
+                        </div>
+                    </div>
+                    <div class="bulletin-doc-title">
+                        <h1>Reçu de paiement</h1>
+                        <span id="rNumber">—</span>
+                    </div>
+                </div>
+
+                <div class="receipt-amount">
+                    <strong id="rAmount">—</strong>
+                    <span id="rAmountWords">—</span>
+                </div>
+
+                <table class="receipt-table">
+                    <tbody>
+                        <tr><td>Élève</td><td id="rStudent">—</td></tr>
+                        <tr><td>Matricule</td><td id="rMatricule">—</td></tr>
+                        <tr><td>Classe</td><td id="rClass">—</td></tr>
+                        <tr><td>Objet du paiement</td><td id="rFee">—</td></tr>
+                        <tr><td>Date du paiement</td><td id="rDate">—</td></tr>
+                        <tr><td>Mode de paiement</td><td id="rMethod">—</td></tr>
+                        <tr id="rReferenceRow"><td>Référence</td><td id="rReference">—</td></tr>
+                        <tr id="rPayerRow"><td>Versé par</td><td id="rPayer">—</td></tr>
+                        <tr id="rBalanceRow"><td>Reste à payer sur ce frais</td><td id="rBalance">—</td></tr>
+                        <tr id="rNoteRow"><td>Note</td><td id="rNote">—</td></tr>
+                        <tr><td>Enregistré par</td><td id="rRecordedBy">—</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="receipt-cancelled-stamp" id="rCancelled" style="display:none;"></div>
+
+                <div class="bulletin-signatures" style="grid-template-columns: 1fr 1fr;">
+                    <div class="sig-line">Signature du caissier / de la caissière</div>
+                    <div class="sig-line">Cachet de l'établissement</div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="theme.js"></script>
+    <script src="offline-db.js"></script>
+    <script src="supabase-client.js"></script>
+    <script src="school-utils.js"></script>
+    <script src="receipt.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Thème clair / sombre posé avant l'affichage (pas de flash) — voir theme.js -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("ecolepro_theme");
+                if (t !== "light" && t !== "dark") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+        })();
+    </script>
+
+    <title>Détails de l'élève - ÉcolePro</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="theme-cahier.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dash-overlay" id="dashOverlay"></div>
+
+    <div class="dash-layout">
+
+        <aside class="dash-sidebar" id="dashSidebar">
+            <script>
+                if (localStorage.getItem("ecolepro_sidebar_collapsed") === "1") {
+                    document.getElementById("dashSidebar").classList.add("collapsed", "no-transition");
+                }
+            </script>
+
+            <div class="dash-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">
+                    <strong>École<span>Pro</span></strong>
+                    <small>La solution intelligente pour gérer votre école</small>
+                </div>
+            </div>
+
+            <button class="collapse-btn" id="collapseBtn">
+                <i class="fa-solid fa-angles-left"></i>
+                <span>Réduire</span>
+            </button>
+            <button class="theme-toggle" id="themeToggleBtn" type="button" data-theme-toggle aria-pressed="false">
+                <i class="fa-solid fa-moon"></i>
+                <span>Mode sombre</span>
+            </button>
+
+            <div class="menu-label">Menu</div>
+
+            <nav class="dash-nav">
+                <a href="dashboard.html"><i class="fa-solid fa-gauge"></i><span class="nav-label"> Tableau de bord</span></a>
+                <a href="classes.html"><i class="fa-solid fa-school"></i><span class="nav-label"> Classes</span></a>
+                <a href="students.html" class="active"><i class="fa-solid fa-user-graduate"></i><span class="nav-label"> Élèves</span></a>
+                <a href="payments.html"><i class="fa-solid fa-credit-card"></i><span class="nav-label"> Paiements</span></a>
+                <a href="attendance.html"><i class="fa-solid fa-calendar-check"></i><span class="nav-label"> Présences</span></a>
+                <a href="liste.html"><i class="fa-solid fa-clipboard-user"></i><span class="nav-label"> Liste de classe</span></a>
+                <a href="notes.html"><i class="fa-solid fa-file-lines"></i><span class="nav-label"> Notes</span></a>
+                <a href="teachers.html"><i class="fa-solid fa-chalkboard-user"></i><span class="nav-label"> Enseignants</span></a>
+                <a href="parents.html"><i class="fa-solid fa-people-roof"></i><span class="nav-label"> Parents</span></a>
+                <a href="bulletins.html"><i class="fa-solid fa-award"></i><span class="nav-label"> Bulletins</span></a>
+                <a href="reports.html"><i class="fa-solid fa-chart-column"></i><span class="nav-label"> Rapports</span></a>
+                <a href="settings.html"><i class="fa-solid fa-gear"></i><span class="nav-label"> Paramètres</span></a>
+            </nav>
+
+            <div class="dash-user-card">
+                <div class="dash-user-avatar" id="sidebarAvatar">--</div>
+                <div class="dash-user-info">
+                    <strong id="sidebarName">Chargement...</strong>
+                    <span>Administrateur</span>
+                    <div class="dash-user-status">En ligne</div>
+                </div>
+            </div>
+
+
+            <button class="sidebar-logout" id="sidebarLogoutBtn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Se déconnecter</span>
+            </button>
+
+        </aside>
+
+        <div class="dash-main">
+
+            <header class="dash-header">
+                <div class="dash-header-left">
+                    <button class="dash-menu-toggle" id="dashMenuToggle" aria-label="Ouvrir le menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h1>Détails de l'élève</h1>
+                </div>
+            </header>
+
+            <div class="dash-content">
+
+                <div class="breadcrumb">
+                    <a href="students.html">Élèves</a> &nbsp;›&nbsp; Détails de l'élève
+                </div>
+
+                <div class="settings-loading" id="detailLoading">
+                    <i class="fa-solid fa-spinner fa-spin"></i> Chargement...
+                </div>
+
+                <div id="detailContent" style="display:none;">
+
+                    <!-- PROFIL -->
+                    <div class="student-profile-card">
+                        <div class="student-profile-left">
+                            <div class="student-avatar-lg avatar-upload-wrap avatar-lg-upload" id="profileAvatarWrap">
+                                <span id="profileAvatar">--</span>
+                                <label class="avatar-upload-overlay" for="profilePhotoInput">
+                                    <i class="fa-solid fa-camera"></i>
+                                </label>
+                                <input type="file" id="profilePhotoInput" accept="image/*">
+                            </div>
+                            <div>
+                                <div class="student-profile-name">
+                                    <h2 id="profileName">—</h2>
+                                    <span class="status-pill" id="profileStatusPill">—</span>
+                                    <a class="status-pill neutral" id="profileBalancePill" href="#" style="display:none; text-decoration:none;"></a>
+                                </div>
+                                <div class="student-profile-matricule">Matricule : <span id="profileMatricule">—</span></div>
+                                <div class="profile-photo-actions">
+                                    <label for="profilePhotoInput" class="photo-action-btn" id="photoAddLabel">
+                                        <i class="fa-solid fa-camera"></i> <span id="photoAddText">Ajouter une photo</span>
+                                    </label>
+                                    <button type="button" class="photo-action-btn danger" id="photoRemoveBtn" style="display:none;">
+                                        <i class="fa-solid fa-trash"></i> Retirer
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="student-profile-actions">
+                            <a href="students.html" class="btn-outline"><i class="fa-solid fa-arrow-left"></i> Retour</a>
+                            <button class="btn-primary" id="editStudentBtn"><i class="fa-solid fa-pen"></i> Modifier</button>
+                            <a href="#" class="btn-outline" id="generateCardBtn"><i class="fa-solid fa-id-card"></i> Générer la carte</a>
+                        </div>
+
+                        <div class="info-grid">
+                            <div class="info-item"><i class="fa-solid fa-cake-candles"></i><span class="info-label">Date de naissance</span><span class="info-value" id="infoBirthDate">—</span></div>
+                            <div class="info-item"><i class="fa-solid fa-venus-mars"></i><span class="info-label">Sexe</span><span class="info-value" id="infoSex">—</span></div>
+                            <div class="info-item"><i class="fa-solid fa-school"></i><span class="info-label">Classe</span><span class="info-value" id="infoClass">—</span></div>
+                            <div class="info-item"><i class="fa-solid fa-calendar"></i><span class="info-label">Inscrit le</span><span class="info-value" id="infoCreatedAt">—</span></div>
+                            <div class="info-item"><i class="fa-solid fa-phone"></i><span class="info-label">Téléphone parent</span><span class="info-value" id="infoParentPhone">—</span></div>
+                            <div class="info-item"><i class="fa-solid fa-envelope"></i><span class="info-label">Email parent</span><span class="info-value" id="infoParentEmail">—</span></div>
+                            <div class="info-item" style="grid-column: 1 / -1;"><i class="fa-solid fa-location-dot"></i><span class="info-label">Adresse</span><span class="info-value" id="infoAddress">—</span></div>
+                        </div>
+                    </div>
+
+                    <!-- STATS -->
+                    <div class="student-stats-row">
+                        <div class="student-stat-box">
+                            <div class="icon" style="background:linear-gradient(135deg,#6a4fd0,#4b2fa8);"><i class="fa-solid fa-chart-line"></i></div>
+                            <div><div class="value" id="statAverage">—</div><div class="label">Moyenne générale</div></div>
+                        </div>
+                        <div class="student-stat-box">
+                            <div class="icon" style="background:linear-gradient(135deg,#34c266,#17a34a);"><i class="fa-solid fa-calendar-check"></i></div>
+                            <div><div class="value" id="statAttendance">—</div><div class="label" id="statAttendanceLabel">Présences (année)</div></div>
+                        </div>
+                        <div class="student-stat-box">
+                            <div class="icon" style="background:linear-gradient(135deg,#ffbb3d,#f59e0c);"><i class="fa-solid fa-sack-dollar"></i></div>
+                            <div><div class="value" id="statBalance">—</div><div class="label" id="statBalanceLabel">Reste à payer</div></div>
+                        </div>
+                        <div class="student-stat-box">
+                            <div class="icon" style="background:linear-gradient(135deg,#8b6cf0,#6d4fd1);"><i class="fa-solid fa-file-lines"></i></div>
+                            <div><div class="value" id="statLastBulletin">—</div><div class="label" id="statLastBulletinLabel">Dernier bulletin</div></div>
+                        </div>
+                    </div>
+
+                    <div class="detail-layout">
+
+                        <div>
+                            <div class="detail-tabs">
+                                <button class="detail-tab active" data-tab="overview">Vue d'ensemble</button>
+                                <button class="detail-tab" data-tab="info">Informations</button>
+                                <button class="detail-tab" data-tab="notes">Notes</button>
+                                <button class="detail-tab" data-tab="presences">Présences</button>
+                                <button class="detail-tab" data-tab="paiements">Paiements</button>
+                                <button class="detail-tab" data-tab="bulletins">Bulletins</button>
+                            </div>
+
+                            <div class="settings-card detail-panel" data-panel="overview">
+                                <h2>Moyennes par matière</h2>
+                                <p class="settings-desc" id="overviewPeriodLabel">Toutes périodes confondues.</p>
+                                <div class="report-bars" id="overviewSubjects"></div>
+                                <div class="settings-divider"></div>
+                                <h2>Évolution par période</h2>
+                                <div class="mini-stat-list" id="overviewPeriods" style="margin-top:12px;"></div>
+                            </div>
+
+                            <div class="settings-card detail-panel" data-panel="info" hidden>
+                                <h2>Toutes les informations</h2>
+                                <p class="settings-desc">Identiques à celles affichées en haut de page — vue détaillée.</p>
+                                <div class="info-grid" style="border-top:none; padding-top:0; grid-template-columns: 1fr;" id="infoTabGrid"></div>
+                            </div>
+
+                            <div class="settings-card detail-panel" data-panel="notes" hidden>
+                                <div class="panel-toolbar">
+                                    <h2>Notes de l'élève</h2>
+                                    <select id="notesPeriod" class="btn-outline">
+                                        <option value="">Toutes les périodes</option>
+                                    </select>
+                                </div>
+                                <div class="students-table-wrap" style="box-shadow:none;">
+                                    <table class="students-table">
+                                        <thead><tr><th>Matière</th><th>Période</th><th>Évaluation</th><th>Note</th><th>Sur 20</th><th>Coef.</th></tr></thead>
+                                        <tbody id="notesTableBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="settings-card detail-panel" data-panel="presences" hidden>
+                                <h2>Assiduité — année <span id="attendanceYear"></span></h2>
+                                <div class="mini-stat-list" id="attendanceStats" style="margin:12px 0 18px;"></div>
+                                <div class="students-table-wrap" style="box-shadow:none;">
+                                    <table class="students-table">
+                                        <thead><tr><th>Date</th><th>Statut</th><th>Justification</th><th>Motif</th></tr></thead>
+                                        <tbody id="attendanceTableBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="settings-card detail-panel" data-panel="paiements" hidden>
+                                <div class="panel-toolbar">
+                                    <h2>Frais scolaires — année <span id="financeYear"></span></h2>
+                                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                                        <button class="btn-outline" id="editTuitionBtn" type="button"><i class="fa-solid fa-pen"></i> Modifier la scolarité</button>
+                                        <a class="btn-primary" id="collectPaymentBtn" href="payments.html"><i class="fa-solid fa-cash-register"></i> Encaisser un paiement</a>
+                                    </div>
+                                </div>
+                                <div class="students-table-wrap" style="box-shadow:none; margin-bottom:20px;">
+                                    <table class="students-table">
+                                        <thead><tr><th>Frais</th><th>Échéance</th><th>Montant</th><th>Payé</th><th>Reste</th><th>Statut</th></tr></thead>
+                                        <tbody id="feesTableBody"></tbody>
+                                    </table>
+                                </div>
+                                <h2>Historique des paiements</h2>
+                                <div class="students-table-wrap" style="box-shadow:none; margin-top:12px;">
+                                    <table class="students-table">
+                                        <thead><tr><th>N° reçu</th><th>Date</th><th>Frais</th><th>Montant</th><th>Mode</th><th>Statut</th><th></th></tr></thead>
+                                        <tbody id="paymentsTableBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="settings-card detail-panel" data-panel="bulletins" hidden>
+                                <div class="panel-toolbar">
+                                    <h2>Bulletins</h2>
+                                    <a class="btn-outline" href="bulletins.html"><i class="fa-solid fa-award"></i> Générer un bulletin</a>
+                                </div>
+                                <div class="students-table-wrap" style="box-shadow:none;">
+                                    <table class="students-table">
+                                        <thead><tr><th>Période</th><th>Année</th><th>Classe</th><th>Moyenne</th><th>Rang</th><th>Distinction</th><th></th></tr></thead>
+                                        <tbody id="bulletinsTableBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div>
+                            <div class="side-panel">
+                                <div class="side-panel-header"><h4>Parents / tuteurs</h4><a href="parents.html" style="font-size:12px;">Gérer</a></div>
+                                <div class="side-list" id="parentsPanel">
+                                    <div class="empty-panel-state"><i class="fa-solid fa-people-roof"></i>Chargement...</div>
+                                </div>
+                            </div>
+                            <div class="side-panel">
+                                <div class="side-panel-header"><h4>Espace parent</h4></div>
+                                <div id="parentAccessPanel">
+                                    <div class="empty-panel-state"><i class="fa-solid fa-key"></i>Chargement...</div>
+                                </div>
+                            </div>
+                            <div class="side-panel">
+                                <div class="side-panel-header"><h4>Dernières notes</h4></div>
+                                <div class="side-list" id="lastGradesPanel">
+                                    <div class="empty-panel-state"><i class="fa-solid fa-file-lines"></i>Chargement...</div>
+                                </div>
+                            </div>
+                            <div class="side-panel">
+                                <div class="side-panel-header"><h4>Prochaines échéances</h4></div>
+                                <div class="side-list" id="dueDatesPanel">
+                                    <div class="empty-panel-state"><i class="fa-solid fa-calendar"></i>Chargement...</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+<!-- MODALE MODIFIER (réutilise le même formulaire que l'ajout) -->
+    <div class="modal-overlay" id="editStudentModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Modifier l'élève</h3>
+                <button class="modal-close-btn" id="closeEditModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="editStudentForm">
+                    <div class="settings-form-row">
+                        <div class="settings-group">
+                            <label for="editFirstName">Prénom</label>
+                            <input type="text" id="editFirstName" required>
+                        </div>
+                        <div class="settings-group">
+                            <label for="editLastName">Nom</label>
+                            <input type="text" id="editLastName" required>
+                        </div>
+                    </div>
+                    <div class="settings-form-row">
+                        <div class="settings-group">
+                            <label for="editBirthDate">Date de naissance</label>
+                            <input type="date" id="editBirthDate">
+                        </div>
+                        <div class="settings-group">
+                            <label for="editSex">Sexe</label>
+                            <select id="editSex" style="width:100%;padding:11px 13px;border-radius:9px;border:1.5px solid var(--db-border);font-family:inherit;font-size:14px;">
+                                <option value="M">Masculin</option>
+                                <option value="F">Féminin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="settings-form-row">
+                        <div class="settings-group">
+                            <label for="editClass">Classe</label>
+                            <select id="editClass" required style="width:100%;padding:11px 13px;border-radius:9px;border:1.5px solid var(--db-border);font-family:inherit;font-size:14px;"></select>
+                        </div>
+                        <div class="settings-group">
+                            <label for="editStatus">Statut</label>
+                            <select id="editStatus" style="width:100%;padding:11px 13px;border-radius:9px;border:1.5px solid var(--db-border);font-family:inherit;font-size:14px;">
+                                <option value="actif">Actif</option>
+                                <option value="inactif">Inactif</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="settings-form-row">
+                        <div class="settings-group">
+                            <label for="editParentPhone">Téléphone parent</label>
+                            <input type="tel" id="editParentPhone">
+                        </div>
+                        <div class="settings-group">
+                            <label for="editParentEmail">Email parent</label>
+                            <input type="email" id="editParentEmail">
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <label for="editAddress">Adresse</label>
+                        <input type="text" id="editAddress">
+                    </div>
+                    <div class="settings-msg" id="editStudentMsg"></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline" id="cancelEditBtn">Annuler</button>
+                <button class="btn-primary" id="submitEditBtn" form="editStudentForm">
+                    <i class="fa-solid fa-check"></i> Enregistrer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="theme.js"></script>
+    <script src="offline-db.js"></script>
+    <script src="supabase-client.js"></script>
+    <script src="app-router.js"></script>
+    <script src="photo-upload.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="bulletin-utils.js"></script>
+    <script src="school-utils.js"></script>
+    <script src="student-detail.js"></script>
+
+</body>
+
+</html>

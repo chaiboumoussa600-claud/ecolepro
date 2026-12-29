@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Thème clair / sombre posé avant l'affichage (pas de flash) — voir theme.js -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("ecolepro_theme");
+                if (t !== "light" && t !== "dark") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+        })();
+    </script>
+
+    <title>Paiements - ÉcolePro</title>
+    <meta name="description" content="Encaissement des frais scolaires et reçus.">
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="theme-cahier.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dash-overlay" id="dashOverlay"></div>
+
+    <div class="dash-layout">
+
+        <!-- ========================= -->
+        <!-- SIDEBAR -->
+        <!-- ========================= -->
+
+        <aside class="dash-sidebar" id="dashSidebar">
+            <script>
+                if (localStorage.getItem("ecolepro_sidebar_collapsed") === "1") {
+                    document.getElementById("dashSidebar").classList.add("collapsed", "no-transition");
+                }
+            </script>
+
+            <div class="dash-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">
+                    <strong>École<span>Pro</span></strong>
+                    <small>La solution intelligente pour gérer votre école</small>
+                </div>
+            </div>
+
+            <button class="collapse-btn" id="collapseBtn">
+                <i class="fa-solid fa-angles-left"></i>
+                <span>Réduire</span>
+            </button>
+            <button class="theme-toggle" id="themeToggleBtn" type="button" data-theme-toggle aria-pressed="false">
+                <i class="fa-solid fa-moon"></i>
+                <span>Mode sombre</span>
+            </button>
+
+            <div class="menu-label">Menu</div>
+
+            <nav class="dash-nav">
+                <a href="dashboard.html"><i class="fa-solid fa-gauge"></i><span class="nav-label"> Tableau de bord</span></a>
+                <a href="classes.html"><i class="fa-solid fa-school"></i><span class="nav-label"> Classes</span></a>
+                <a href="students.html"><i class="fa-solid fa-user-graduate"></i><span class="nav-label"> Élèves</span></a>
+                <a href="payments.html" class="active"><i class="fa-solid fa-credit-card"></i><span class="nav-label"> Paiements</span></a>
+                <a href="attendance.html"><i class="fa-solid fa-calendar-check"></i><span class="nav-label"> Présences</span></a>
+                <a href="liste.html"><i class="fa-solid fa-clipboard-user"></i><span class="nav-label"> Liste de classe</span></a>
+                <a href="notes.html"><i class="fa-solid fa-file-lines"></i><span class="nav-label"> Notes</span></a>
+                <a href="teachers.html"><i class="fa-solid fa-chalkboard-user"></i><span class="nav-label"> Enseignants</span></a>
+                <a href="parents.html"><i class="fa-solid fa-people-roof"></i><span class="nav-label"> Parents</span></a>
+                <a href="bulletins.html"><i class="fa-solid fa-award"></i><span class="nav-label"> Bulletins</span></a>
+                <a href="reports.html"><i class="fa-solid fa-chart-column"></i><span class="nav-label"> Rapports</span></a>
+                <a href="settings.html"><i class="fa-solid fa-gear"></i><span class="nav-label"> Paramètres</span></a>
+            </nav>
+
+            <div class="dash-user-card">
+                <div class="dash-user-avatar" id="sidebarAvatar">--</div>
+                <div class="dash-user-info">
+                    <strong id="sidebarName">Chargement...</strong>
+                    <span>Administrateur</span>
+                    <div class="dash-user-status">En ligne</div>
+                </div>
+            </div>
+
+
+            <button class="sidebar-logout" id="sidebarLogoutBtn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Se déconnecter</span>
+            </button>
+
+        </aside>
+
+        <!-- ========================= -->
+        <!-- CONTENU PRINCIPAL -->
+        <!-- ========================= -->
+
+        <div class="dash-main">
+
+
+            <header class="dash-header">
+                <div class="dash-header-left">
+                    <button class="dash-menu-toggle" id="dashMenuToggle" aria-label="Ouvrir le menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h1>Paiements</h1>
+                </div>
+            </header>
+
+            <div class="dash-content">
+
+                <div class="page-header">
+                    <div>
+                        <h1>Paiements</h1>
+                        <p>Encaissez les frais, suivez ce que chaque élève doit et gérez les tarifs</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <select id="feeYearSelect" class="btn-outline" title="Année scolaire" style="display:none;"></select>
+                        <button class="btn-outline" id="exportBtn">
+                            <i class="fa-solid fa-download"></i> Exporter
+                        </button>
+                        <button class="btn-primary" id="addPaymentBtn">
+                            <i class="fa-solid fa-plus"></i> Enregistrer un paiement
+                        </button>
+                    </div>
+                </div>
+
+                <div class="detail-tabs" id="paymentsTabs">
+                    <button class="detail-tab active" data-tab="payments"><i class="fa-solid fa-cash-register"></i> Encaissements</button>
+                    <button class="detail-tab" data-tab="situation"><i class="fa-solid fa-user-clock"></i> Situation des élèves</button>
+                    <button class="detail-tab" data-tab="tarifs"><i class="fa-solid fa-tags"></i> Frais &amp; tarifs (<span id="tabFeesCount">0</span>)</button>
+                </div>
+
+                <!-- ONGLET ENCAISSEMENTS -->
+                <div class="detail-panel" data-panel="payments">
+                    <!-- STATS -->
+                    <section class="stats-row-5">
+                        <div class="mini-kpi">
+                            <div class="mini-kpi-icon" style="background:linear-gradient(135deg,#34c266,#17a34a);"><i class="fa-solid fa-calendar-day"></i></div>
+                            <div>
+                                <div class="mini-kpi-label">Encaissé aujourd'hui</div>
+                                <div class="mini-kpi-value" id="statToday">—</div>
+                                <div class="mini-kpi-sub" id="statTodayCount"></div>
+                            </div>
+                        </div>
+                        <div class="mini-kpi">
+                            <div class="mini-kpi-icon" style="background:linear-gradient(135deg,#6a4fd0,#4b2fa8);"><i class="fa-solid fa-calendar"></i></div>
+                            <div>
+                                <div class="mini-kpi-label">Encaissé ce mois</div>
+                                <div class="mini-kpi-value" id="statMonth">—</div>
+                                <div class="mini-kpi-sub" id="statMonthCount"></div>
+                            </div>
+                        </div>
+                        <div class="mini-kpi">
+                            <div class="mini-kpi-icon" style="background:linear-gradient(135deg,#8b6cf0,#6d4fd1);"><i class="fa-solid fa-filter"></i></div>
+                            <div>
+                                <div class="mini-kpi-label">Total (filtres)</div>
+                                <div class="mini-kpi-value" id="statFiltered">—</div>
+                                <div class="mini-kpi-sub" id="statFilteredCount"></div>
+                            </div>
+                        </div>
+                        <div class="mini-kpi">
+                            <div class="mini-kpi-icon" style="background:linear-gradient(135deg,#ffbb3d,#f59e0c);"><i class="fa-solid fa-mobile-screen"></i></div>
+                            <div>
+                                <div class="mini-kpi-label">Mobile Money (mois)</div>
+                                <div class="mini-kpi-value" id="statMobile">—</div>
+                            </div>
+                        </div>
+                        <div class="mini-kpi">
+                            <div class="mini-kpi-icon" style="background:linear-gradient(135deg,#ff6b6b,#ef4444);"><i class="fa-solid fa-ban"></i></div>
+                            <div>
+                                <div class="mini-kpi-label">Paiements annulés</div>
+                                <div class="mini-kpi-value" id="statCancelled">—</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- FILTRES -->
+                    <div class="filters-bar">
+                        <div class="search-input">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="searchInput" placeholder="Élève, n° de reçu, référence...">
+                        </div>
+                        <input type="date" id="filterFrom" title="Du">
+                        <input type="date" id="filterTo" title="Au">
+                        <select id="filterClass">
+                            <option value="">Toutes les classes</option>
+                        </select>
+                        <select id="filterMethod">
+                            <option value="">Tous les modes</option>
+                        </select>
+                        <select id="filterStatus">
+                            <option value="valide">Valides</option>
+                            <option value="annule">Annulés</option>
+                            <option value="">Tous</option>
+                        </select>
+                        <button class="btn-outline" id="resetFiltersBtn">
+                            <i class="fa-solid fa-rotate-left"></i> Réinitialiser
+                        </button>
+                    </div>
+
+                    <!-- TABLEAU -->
+                    <div class="students-table-wrap">
+                        <table class="students-table">
+                            <thead>
+                                <tr>
+                                    <th>N° Reçu</th>
+                                    <th>Élève</th>
+                                    <th>Classe</th>
+                                    <th>Frais</th>
+                                    <th>Montant</th>
+                                    <th>Mode</th>
+                                    <th>Date</th>
+                                    <th>Enregistré par</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paymentsTableBody">
+                                <tr><td colspan="10"><div class="table-loading-state"><i class="fa-solid fa-spinner fa-spin"></i> Chargement des paiements...</div></td></tr>
+                            </tbody>
+                        </table>
+
+                        <div class="table-footer-bar">
+                            <span id="tableSummary">—</span>
+                            <div class="pagination" id="paginationControls"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ONGLET SITUATION DES ÉLÈVES (fees.js) -->
+                <div class="detail-panel" data-panel="situation" hidden>
+                <section class="stats-row-5">
+                    <div class="mini-kpi">
+                        <div class="mini-kpi-icon" style="background:linear-gradient(135deg,#6a4fd0,#4b2fa8);"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                        <div>
+                            <div class="mini-kpi-label">Total attendu</div>
+                            <div class="mini-kpi-value" id="feeStatDue">—</div>
+                        </div>
+                    </div>
+                    <div class="mini-kpi">
+                        <div class="mini-kpi-icon" style="background:linear-gradient(135deg,#34c266,#17a34a);"><i class="fa-solid fa-sack-dollar"></i></div>
+                        <div>
+                            <div class="mini-kpi-label">Total encaissé</div>
+                            <div class="mini-kpi-value" id="feeStatPaid">—</div>
+                        </div>
+                    </div>
+                    <div class="mini-kpi">
+                        <div class="mini-kpi-icon" style="background:linear-gradient(135deg,#ff6b6b,#ef4444);"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                        <div>
+                            <div class="mini-kpi-label">Reste à recouvrer</div>
+                            <div class="mini-kpi-value" id="feeStatBalance">—</div>
+                        </div>
+                    </div>
+                    <div class="mini-kpi">
+                        <div class="mini-kpi-icon" style="background:linear-gradient(135deg,#8b6cf0,#6d4fd1);"><i class="fa-solid fa-percent"></i></div>
+                        <div>
+                            <div class="mini-kpi-label">Taux de recouvrement</div>
+                            <div class="mini-kpi-value" id="feeStatRate">—</div>
+                        </div>
+                    </div>
+                    <div class="mini-kpi">
+                        <div class="mini-kpi-icon" style="background:linear-gradient(135deg,#ffbb3d,#f59e0c);"><i class="fa-solid fa-clock"></i></div>
+                        <div>
+                            <div class="mini-kpi-label">Élèves en retard</div>
+                            <div class="mini-kpi-value" id="feeStatOverdue">—</div>
+                            <div class="mini-kpi-sub">Échéance dépassée</div>
+                        </div>
+                    </div>
+                </section>
+
+                    <div class="filters-bar">
+                        <div class="search-input">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="sitSearch" placeholder="Rechercher un élève, matricule...">
+                        </div>
+                        <select id="sitClass">
+                            <option value="">Toutes les classes</option>
+                        </select>
+                        <select id="sitSituation">
+                            <option value="">Toutes les situations</option>
+                            <option value="solde">Soldé</option>
+                            <option value="partiel">Partiel</option>
+                            <option value="impaye">Impayé</option>
+                            <option value="restant">Reste à payer (partiel ou impayé)</option>
+                            <option value="retard">En retard</option>
+                        </select>
+                        <button class="btn-outline" id="sitExportBtn" title="Exporter la situation filtrée">
+                            <i class="fa-solid fa-download"></i> Exporter
+                        </button>
+                        <button class="btn-outline" id="sitResetBtn">
+                            <i class="fa-solid fa-rotate-left"></i> Réinitialiser
+                        </button>
+                    </div>
+
+                    <div class="students-table-wrap">
+                        <table class="students-table">
+                            <thead>
+                                <tr>
+                                    <th>Élève</th>
+                                    <th>Classe</th>
+                                    <th>Total dû</th>
+                                    <th>Payé</th>
+                                    <th>Reste</th>
+                                    <th>Progression</th>
+                                    <th>Situation</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="situationTableBody"></tbody>
+                        </table>
+                        <div class="table-footer-bar">
+                            <span id="sitSummary">—</span>
+                            <div class="pagination" id="sitPagination"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ONGLET FRAIS & TARIFS (fees.js) -->
+                <div class="detail-panel" data-panel="tarifs" hidden>
+                    <div class="panel-toolbar">
+                        <p class="settings-desc" style="margin:0;">La scolarité et l'inscription de chaque classe se fixent dans la fiche de la classe. Ajoutez ici les autres frais (tenue, examen, transport...) ou découpez une scolarité en tranches.</p>
+                        <button class="btn-primary" id="addFeeBtn"><i class="fa-solid fa-plus"></i> Ajouter un frais</button>
+                    </div>
+                    <div class="students-table-wrap">
+                        <table class="students-table">
+                            <thead>
+                                <tr>
+                                    <th>Frais</th>
+                                    <th>Catégorie</th>
+                                    <th>Classe</th>
+                                    <th>Montant</th>
+                                    <th>Échéance</th>
+                                    <th>Recouvrement</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="feesTableBody">
+                                <tr><td colspan="8"><div class="table-loading-state"><i class="fa-solid fa-spinner fa-spin"></i> Chargement des frais...</div></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- MODALE : ENREGISTRER UN PAIEMENT -->
+    <!-- ========================= -->
+
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal-box modal-wide">
+            <div class="modal-header">
+                <h3>Enregistrer un paiement</h3>
+                <button class="modal-close-btn" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="paymentForm">
+                    <div class="settings-group">
+                        <label for="payStudent">Élève</label>
+                        <input type="text" id="payStudent" list="payStudentsDatalist" placeholder="Tapez le nom ou le matricule..." autocomplete="off" required>
+                        <datalist id="payStudentsDatalist"></datalist>
+                    </div>
+
+                    <div class="bulletin-gen-status" id="payStudentSituation" style="display:none;"></div>
+
+                    <div class="settings-form-row">
+                        <div class="settings-group">
+                            <label for="payFee">Frais concerné</label>
+                            <select id="payFee"><option value="">Versement libre (sans frais précis)</option></select>
+                        </div>
+                        <div class="settings-group">
+                            <label for="payAmount">Montant versé (FCFA)</label>
+                            <input type="number" id="payAmount" min="1" step="1" required>
+                        </div>
+                    </div>
+                    <div class="settings-form-row">
+                        <div class="settings-group">
+                            <label for="payMethod">Mode de paiement</label>
+                            <select id="payMethod"></select>
+                        </div>
+                        <div class="settings-group">
+                            <label for="payReference">Référence <span class="muted-cell">(n° transaction, chèque...)</span></label>
+                            <input type="text" id="payReference">
+                        </div>
+                    </div>
+                    <div class="settings-form-row">
+                        <div class="settings-group">
+                            <label for="payPayer">Versé par</label>
+                            <input type="text" id="payPayer" placeholder="Nom de la personne qui paie">
+                        </div>
+                        <div class="settings-group">
+                            <label for="payDate">Date du paiement</label>
+                            <input type="date" id="payDate" required>
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <label for="payNote">Note</label>
+                        <input type="text" id="payNote">
+                    </div>
+                    <div class="settings-msg" id="paymentMsg"></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline" id="cancelModalBtn">Annuler</button>
+                <button class="btn-primary" id="submitPaymentBtn" form="paymentForm">
+                    <i class="fa-solid fa-check"></i> Enregistrer et imprimer le reçu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================= -->
+    <!-- MODALE : ANNULER UN PAIEMENT -->
+    <!-- ========================= -->
+
+    <div class="modal-overlay" id="cancelPaymentModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Annuler le paiement <span id="cancelReceiptNumber"></span></h3>
+                <button class="modal-close-btn" id="closeCancelModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="cancelPaymentForm">
+                    <p class="settings-desc">Le paiement reste visible dans l'historique (barré) et son reçu porte la mention « Annulé ». Le montant n'est plus compté dans les encaissements.</p>
+                    <div class="settings-group">
+                        <label for="cancelReason">Motif de l'annulation</label>
+                        <input type="text" id="cancelReason" placeholder="Ex. erreur de saisie, chèque rejeté..." required>
+                    </div>
+                    <div class="settings-msg" id="cancelMsg"></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline" id="cancelCancelBtn">Retour</button>
+                <button class="btn-primary" id="submitCancelBtn" form="cancelPaymentForm" style="background:var(--db-red);">
+                    <i class="fa-solid fa-ban"></i> Annuler le paiement
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- MODALE : AJOUTER / MODIFIER UN FRAIS -->
+    <!-- ========================= -->
+
+    <div class="modal-overlay" id="feeModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="feeModalTitle">Ajouter un frais</h3>
+                <button class="modal-close-btn" id="closeFeeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="feeForm">
+                    <div class="settings-group">
+                        <label for="fName">Intitulé</label>
+                        <input type="text" id="fName" placeholder="Ex. Scolarité 1er trimestre" required>
+                    </div>
+                    <div class="settings-form-row">
+                        <div class="settings-group">
+                            <label for="fCategory">Catégorie</label>
+                            <select id="fCategory"></select>
+                        </div>
+                        <div class="settings-group">
+                            <label for="fAmount">Montant (FCFA)</label>
+                            <input type="number" id="fAmount" min="1" step="1" required>
+                        </div>
+                    </div>
+                    <div class="settings-form-row">
+                        <div class="settings-group">
+                            <label for="fClass">Classe concernée</label>
+                            <select id="fClass"></select>
+                        </div>
+                        <div class="settings-group">
+                            <label for="fYear">Année scolaire</label>
+                            <input type="text" id="fYear" placeholder="Ex. 2026-2027">
+                        </div>
+                    </div>
+                    <div class="settings-form-row">
+                        <div class="settings-group">
+                            <label for="fDueDate">Date limite de paiement</label>
+                            <input type="date" id="fDueDate">
+                        </div>
+                        <div class="settings-group">
+                            <label for="fActive">Statut</label>
+                            <select id="fActive">
+                                <option value="true">Actif</option>
+                                <option value="false">Désactivé (n'est plus facturé)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <label for="fDescription">Description</label>
+                        <textarea id="fDescription"></textarea>
+                    </div>
+                    <p class="settings-hint" id="fClassHint">Choisir « Toutes les classes » applique ce frais à chaque élève de l'école.</p>
+                    <div class="settings-msg" id="feeMsg"></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline" id="cancelFeeModalBtn">Annuler</button>
+                <button class="btn-primary" id="submitFeeBtn" form="feeForm">
+                    <i class="fa-solid fa-check"></i> Enregistrer
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="theme.js"></script>
+    <script src="offline-db.js"></script>
+    <script src="supabase-client.js"></script>
+    <script src="app-router.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="school-utils.js"></script>
+    <script src="payments.js"></script>
+    <script src="fees.js"></script>
+</body>
+
+</html>

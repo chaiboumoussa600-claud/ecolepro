@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/telecharger",
+      "destination": "https://github.com/chaiboumoussa600-claud/ecolepro/releases/latest/download/EcolePro-Installation.exe",
+      "permanent": false
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frais scolaires - ÉcolePro</title>
+    <!-- Les frais scolaires font désormais partie de la page Paiements
+         (onglets « Situation des élèves » et « Frais & tarifs »). Cette page
+         ne sert plus qu'à rediriger les anciens liens et favoris. -->
+    <script>
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            if (!params.get("tab")) params.set("tab", params.get("class") || params.get("situation") ? "situation" : "tarifs");
+            window.location.replace("payments.html?" + params.toString());
+        })();
+    </script>
+</head>
+
+<body>
+    <p style="font-family: Arial, sans-serif; padding: 24px;">
+        Les frais scolaires sont maintenant dans <a href="payments.html?tab=tarifs">Paiements</a>.
+    </p>
+</body>
+
+</html>

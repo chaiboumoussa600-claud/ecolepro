@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Thème clair / sombre posé avant l'affichage (pas de flash) — voir theme.js -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("ecolepro_theme");
+                if (t !== "light" && t !== "dark") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+        })();
+    </script>
+
+    <title>Saisie rapide des notes - ÉcolePro</title>
+    <meta name="description" content="Saisie des notes adaptée au téléphone.">
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="theme-cahier.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dash-overlay" id="dashOverlay"></div>
+
+    <div class="dash-layout">
+
+        <!-- ========================= -->
+        <!-- SIDEBAR -->
+        <!-- ========================= -->
+
+        <aside class="dash-sidebar" id="dashSidebar">
+            <script>
+                if (localStorage.getItem("ecolepro_sidebar_collapsed") === "1") {
+                    document.getElementById("dashSidebar").classList.add("collapsed", "no-transition");
+                }
+            </script>
+
+            <div class="dash-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">
+                    <strong>École<span>Pro</span></strong>
+                    <small>La solution intelligente pour gérer votre école</small>
+                </div>
+            </div>
+
+            <button class="collapse-btn" id="collapseBtn">
+                <i class="fa-solid fa-angles-left"></i>
+                <span>Réduire</span>
+            </button>
+            <button class="theme-toggle" id="themeToggleBtn" type="button" data-theme-toggle aria-pressed="false">
+                <i class="fa-solid fa-moon"></i>
+                <span>Mode sombre</span>
+            </button>
+
+            <div class="menu-label">Menu</div>
+
+            <nav class="dash-nav">
+                <a href="dashboard.html"><i class="fa-solid fa-gauge"></i><span class="nav-label"> Tableau de bord</span></a>
+                <a href="classes.html"><i class="fa-solid fa-school"></i><span class="nav-label"> Classes</span></a>
+                <a href="students.html"><i class="fa-solid fa-user-graduate"></i><span class="nav-label"> Élèves</span></a>
+                <a href="payments.html"><i class="fa-solid fa-credit-card"></i><span class="nav-label"> Paiements</span></a>
+                <a href="attendance.html"><i class="fa-solid fa-calendar-check"></i><span class="nav-label"> Présences</span></a>
+                <a href="liste.html"><i class="fa-solid fa-clipboard-user"></i><span class="nav-label"> Liste de classe</span></a>
+                <a href="notes.html" class="active"><i class="fa-solid fa-file-lines"></i><span class="nav-label"> Notes</span></a>
+                <a href="teachers.html"><i class="fa-solid fa-chalkboard-user"></i><span class="nav-label"> Enseignants</span></a>
+                <a href="parents.html"><i class="fa-solid fa-people-roof"></i><span class="nav-label"> Parents</span></a>
+                <a href="bulletins.html"><i class="fa-solid fa-award"></i><span class="nav-label"> Bulletins</span></a>
+                <a href="reports.html"><i class="fa-solid fa-chart-column"></i><span class="nav-label"> Rapports</span></a>
+                <a href="settings.html"><i class="fa-solid fa-gear"></i><span class="nav-label"> Paramètres</span></a>
+            </nav>
+
+            <div class="dash-user-card">
+                <div class="dash-user-avatar" id="sidebarAvatar">--</div>
+                <div class="dash-user-info">
+                    <strong id="sidebarName">Chargement...</strong>
+                    <span>Administrateur</span>
+                    <div class="dash-user-status">En ligne</div>
+                </div>
+            </div>
+
+
+            <button class="sidebar-logout" id="sidebarLogoutBtn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Se déconnecter</span>
+            </button>
+
+        </aside>
+
+        <!-- ========================= -->
+        <!-- CONTENU PRINCIPAL -->
+        <!-- ========================= -->
+
+        <div class="dash-main">
+
+            <header class="dash-header">
+                <div class="dash-header-left">
+                    <button class="dash-menu-toggle" id="dashMenuToggle" aria-label="Ouvrir le menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h1>Saisie rapide</h1>
+                </div>
+            </header>
+
+            <div class="dash-content quick-notes">
+
+                <div class="breadcrumb">
+                    <a href="notes.html">Notes</a> &nbsp;›&nbsp; Saisie rapide
+                </div>
+
+                <div class="page-header">
+                    <div>
+                        <h1>Saisie rapide des notes</h1>
+                        <p>Pensée pour le téléphone : une évaluation, toute la classe, une note par élève.</p>
+                    </div>
+                </div>
+
+                <!-- 1. L'ÉVALUATION -->
+                <div class="settings-card" id="qnSetup">
+                    <h2>1. L'évaluation</h2>
+                    <div class="settings-form-row">
+                        <div class="settings-group">
+                            <label for="qnClass">Classe</label>
+                            <select id="qnClass"><option value="">Choisir...</option></select>
+                        </div>
+                        <div class="settings-group">
+                            <label for="qnSubject">Matière</label>
+                            <input type="text" id="qnSubject" list="qnSubjects" placeholder="Ex. Mathématiques" autocomplete="off">
+                            <datalist id="qnSubjects"></datalist>
+                        </div>
+                    </div>
+                    <div class="settings-form-row">
+                        <div class="settings-group">
+                            <label for="qnPeriod">Période</label>
+                            <select id="qnPeriod">
+                                <option value="1er Trimestre">1er Trimestre</option>
+                                <option value="2ème Trimestre">2ème Trimestre</option>
+                                <option value="3ème Trimestre">3ème Trimestre</option>
+                            </select>
+                        </div>
+                        <div class="settings-group">
+                            <label for="qnType">Type</label>
+                            <select id="qnType">
+                                <option value="Devoir">Devoir</option>
+                                <option value="Composition">Composition</option>
+                                <option value="Interrogation">Interrogation</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="settings-form-row">
+                        <div class="settings-group">
+                            <label for="qnEvalName">Nom de l'évaluation</label>
+                            <input type="text" id="qnEvalName" placeholder="Ex. Devoir N°1">
+                        </div>
+                        <div class="settings-group">
+                            <label for="qnCoef">Coefficient</label>
+                            <input type="number" id="qnCoef" min="0.5" step="0.5" value="1" inputmode="decimal">
+                        </div>
+                    </div>
+                    <button type="button" class="btn-primary qn-big-btn" id="qnLoadBtn"><i class="fa-solid fa-list-ol"></i> Afficher la liste des élèves</button>
+                    <div class="settings-msg" id="qnSetupMsg"></div>
+                </div>
+
+                <!-- 2. LES NOTES -->
+                <div class="settings-card" id="qnGradesCard" style="display:none;">
+                    <div class="panel-toolbar">
+                        <h2 style="margin:0;">2. Les notes <span class="muted-cell" id="qnContext"></span></h2>
+                        <button type="button" class="btn-outline" id="qnChangeBtn"><i class="fa-solid fa-pen"></i> Changer</button>
+                    </div>
+                    <p class="settings-hint" style="margin-bottom:10px;">Note sur 20. Touche « Entrée » / « Suivant » du clavier : passe à l'élève suivant. Laissez vide un élève absent.</p>
+                    <div class="qn-list" id="qnList"></div>
+                </div>
+
+                <!-- Barre d'enregistrement, toujours visible en bas de l'écran -->
+                <div class="qn-save-bar" id="qnSaveBar" style="display:none;">
+                    <span id="qnCount">0 / 0 notes</span>
+                    <button type="button" class="btn-primary" id="qnSaveBtn"><i class="fa-solid fa-floppy-disk"></i> Enregistrer</button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="theme.js"></script>
+    <script src="offline-db.js"></script>
+    <script src="supabase-client.js"></script>
+    <script src="app-router.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="school-utils.js"></script>
+    <script src="notes-quick.js"></script>
+</body>
+
+</html>

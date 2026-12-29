@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Se connecter - ÉcolePro</title>
+    <meta name="description" content="Connectez-vous à votre espace ÉcolePro.">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="theme-cahier-public.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+
+</head>
+
+<body>
+
+    <div class="auth-split" id="authSplit">
+
+        <!-- ========================= -->
+        <!-- COLONNE FORMULAIRE -->
+        <!-- ========================= -->
+
+        <div class="auth-form-col">
+            <div class="auth-form-col-inner">
+
+                <a href="index.html" class="auth-back-inline">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Retour au site
+                </a>
+
+                <a href="index.html" class="auth-form-logo">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <strong>ÉcolePro</strong>
+                </a>
+
+                <!-- ÉTAT 1 : FORMULAIRE -->
+                <div id="loginFormState">
+
+                    <div class="auth-heading-new">
+                        <h1>Content de vous revoir</h1>
+                        <p>Connectez-vous pour accéder à votre espace ÉcolePro.</p>
+                    </div>
+
+                    <div class="auth-alert" id="loginAlert">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span id="loginAlertText"></span>
+                    </div>
+
+                    <div class="auth-alert" id="loginInfoAlert" style="background: rgba(52,120,229,0.12); border-color: rgba(52,120,229,0.35); color: #9dbdfb;">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span id="loginInfoAlertText"></span>
+                    </div>
+
+                    <form class="auth-form" id="loginForm" novalidate>
+
+                        <div class="form-group">
+                            <label for="loginEmail">Adresse email</label>
+                            <div class="input-icon-wrap">
+                                <i class="fa-solid fa-envelope field-icon"></i>
+                                <input type="email" id="loginEmail" name="email" placeholder="vous@ecole.com">
+                            </div>
+                            <span class="form-error" data-error-for="loginEmail"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="form-label-row">
+                                <label for="loginPassword">Mot de passe</label>
+                                <button type="button" class="forgot-link" id="forgotPasswordBtn">Mot de passe oublié ?</button>
+                            </div>
+                            <div class="password-field">
+                                <i class="fa-solid fa-lock field-icon"></i>
+                                <input type="password" id="loginPassword" name="password" placeholder="Votre mot de passe">
+                                <button type="button" class="password-toggle" data-toggle-for="loginPassword" aria-label="Afficher le mot de passe">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="form-error" data-error-for="loginPassword"></span>
+                        </div>
+
+                        <button type="submit" class="form-submit" id="loginSubmit">
+                            Se connecter
+                        </button>
+
+                    </form>
+
+                    <p class="auth-footer-link">
+                        Pas encore de compte ? <a href="signup.html">Créer mon école gratuitement</a>
+                    </p>
+
+                </div>
+
+                <!-- ÉTAT 2 : SUCCÈS -->
+                <div class="auth-success-panel" id="loginSuccessState">
+                    <div class="success-icon">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h2>Connexion réussie</h2>
+                    <p>Redirection vers votre tableau de bord...</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ========================= -->
+        <!-- COLONNE VITRINE -->
+        <!-- ========================= -->
+
+        <div class="auth-showcase-col">
+            <div class="hero-background"></div>
+            <div class="overlay"></div>
+
+            <div class="auth-showcase-content">
+                <blockquote class="auth-quote">
+                    Votre école dans votre poche,
+                    <span>accessible partout, tout le temps.</span>
+                </blockquote>
+
+                <div class="auth-showcase-stats">
+                    <div>
+                        <strong>15 jours</strong>
+                        <span>d'essai gratuit</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="supabase-client.js"></script>
+    <script src="script.js"></script>
+    <script>
+        (function () {
+            const form = document.getElementById("loginForm");
+            const alertBox = document.getElementById("loginAlert");
+            const alertText = document.getElementById("loginAlertText");
+            const infoAlertBox = document.getElementById("loginInfoAlert");
+            const infoAlertText = document.getElementById("loginInfoAlertText");
+            const submitButton = document.getElementById("loginSubmit");
+
+            function showFieldError(id, message) {
+                const input = document.getElementById(id);
+                const errorEl = form.querySelector('[data-error-for="' + id + '"]');
+                if (input) input.classList.toggle("invalid", Boolean(message));
+                if (errorEl) errorEl.textContent = message || "";
+            }
+
+            function isValidEmail(value) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+            }
+
+            function showAlert(message) {
+                infoAlertBox.classList.remove("show");
+                alertText.textContent = message;
+                alertBox.classList.add("show");
+            }
+
+            function hideAlert() {
+                alertBox.classList.remove("show");
+            }
+
+            function showInfoAlert(message) {
+                alertBox.classList.remove("show");
+                infoAlertText.textContent = message;
+                infoAlertBox.classList.add("show");
+            }
+
+            document.querySelectorAll(".password-toggle").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    const input = document.getElementById(btn.getAttribute("data-toggle-for"));
+                    const icon = btn.querySelector("i");
+                    const isHidden = input.type === "password";
+                    input.type = isHidden ? "text" : "password";
+                    icon.classList.toggle("fa-eye", !isHidden);
+                    icon.classList.toggle("fa-eye-slash", isHidden);
+                });
+            });
+
+            ["loginEmail", "loginPassword"].forEach(function (id) {
+                const input = document.getElementById(id);
+                if (input) {
+                    input.addEventListener("input", function () {
+                        showFieldError(id, "");
+                    });
+                }
+            });
+
+            /* ---- Mot de passe oublié ---- */
+            document.getElementById("forgotPasswordBtn").addEventListener("click", async function () {
+                const email = document.getElementById("loginEmail").value.trim();
+
+                if (!isValidEmail(email)) {
+                    showFieldError("loginEmail", "Entrez d'abord votre email ci-dessus, puis cliquez à nouveau.");
+                    document.getElementById("loginEmail").focus();
+                    return;
+                }
+
+                const btn = this;
+                btn.disabled = true;
+                btn.textContent = "Envoi...";
+
+                const { error } = await ecoleProClient.auth.resetPasswordForEmail(email, {
+                    redirectTo: window.location.origin + window.location.pathname.replace(/login\.html$/, "reset-password.html")
+                });
+
+                btn.disabled = false;
+                btn.textContent = "Mot de passe oublié ?";
+
+                // Par sécurité, Supabase ne révèle pas si l'email existe : le message
+                // reste le même que ça ait marché ou non (comportement volontaire).
+                if (error && error.status && error.status >= 500) {
+                    showAlert("Une erreur est survenue. Réessayez dans un instant.");
+                } else {
+                    showInfoAlert("Si un compte existe avec cet email, un lien de réinitialisation vient d'être envoyé.");
+                }
+            });
+
+            form.addEventListener("submit", async function (event) {
+                event.preventDefault();
+                hideAlert();
+
+                const email = document.getElementById("loginEmail").value.trim();
+                const password = document.getElementById("loginPassword").value;
+
+                let isFormValid = true;
+
+                if (!isValidEmail(email)) {
+                    showFieldError("loginEmail", "Merci d'indiquer un email valide.");
+                    isFormValid = false;
+                }
+                if (!password) {
+                    showFieldError("loginPassword", "Merci d'indiquer votre mot de passe.");
+                    isFormValid = false;
+                }
+                if (!isFormValid) return;
+
+                submitButton.disabled = true;
+                submitButton.textContent = "Connexion en cours...";
+
+                try {
+                    const { error } = await ecoleProClient.auth.signInWithPassword({
+                        email,
+                        password
+                    });
+
+                    if (error) {
+                        showFieldError("loginPassword", "Email ou mot de passe incorrect.");
+                        return;
+                    }
+
+                    document.getElementById("loginFormState").style.display = "none";
+                    document.getElementById("loginSuccessState").classList.add("show");
+                    document.getElementById("authSplit").classList.add("auth-exit");
+                    // Retour vers la page demandée (ex. l'application Liste de classe : login.html?next=liste.html).
+                    // Uniquement une page du site (nom simple en .html), jamais une adresse externe.
+                    const next = new URLSearchParams(window.location.search).get("next") || "";
+                    const target = /^[a-z0-9-]+\.html(\?[\w=&%.-]*)?$/i.test(next) ? next : "dashboard.html";
+                    setTimeout(function () {
+                        window.location.href = target;
+                    }, 900);
+
+                } catch (err) {
+                    showAlert("Une erreur inattendue est survenue. Vérifiez votre connexion et réessayez.");
+                } finally {
+                    submitButton.disabled = false;
+                    submitButton.textContent = "Se connecter";
+                }
+            });
+        })();
+    </script>
+
+</body>
+
+</html>
