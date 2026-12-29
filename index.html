@@ -1,750 +1,107 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
-
-    <title>ÉcolePro - La solution intelligente pour gérer votre école</title>
-
-    <meta name="description"
-        content="ÉcolePro, le logiciel Windows pour gérer les élèves, les paiements, les notes et les bulletins de votre école, sans Internet. 15 jours d'essai gratuit.">
-
-    <link rel="icon" href="images/icon-192.png">
-    <link rel="stylesheet" href="style.css">
-
-    <!-- Polices -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap"
-        rel="stylesheet">
-
-    <!-- Icônes -->
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÉcolePro, le logiciel de gestion d'école sans Internet</title>
+<meta name="description" content="Élèves, paiements, notes et bulletins dans un seul logiciel Windows, même sans Internet. 15 jours d'essai gratuit.">
+<link rel="icon" href="images/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-
-
 <body>
-
-
-    <!-- ========================= -->
-    <!-- NAVBAR (hors de "accueil" : reste visible sur toutes les vues) -->
-    <!-- ========================= -->
-
-    <header class="navbar" id="navbar">
-
-        <div class="nav-container">
-
-
-            <!-- LOGO -->
-
-            <a href="#accueil" class="logo">
-
-                <div class="logo-icon">
-                    <i class="fa-solid fa-book-open"></i>
-                </div>
-
-                <div class="logo-text">
-
-                    <strong>ÉcolePro</strong>
-
-                    <span>
-                        La solution intelligente pour gérer votre école
-                    </span>
-
-                </div>
-
-            </a>
-
-
-            <!-- MENU -->
-
-            <nav class="nav-links" id="navLinks">
-
-                <a href="#accueil" class="active" data-nav="accueil">
-                    Accueil
-                </a>
-
-                <a href="#fonctionnalites" data-nav="fonctionnalites">
-                    Fonctionnalités
-                </a>
-
-                <a href="#tarifs" data-nav="tarifs">
-                    Tarifs
-                </a>
-
-                <a href="#apropos" data-nav="apropos">
-                    À propos
-                </a>
-
-                <a href="#contact" data-nav="contact">
-                    Contact
-                </a>
-
-                <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
-
-
-                <!-- Boutons dupliqués pour le menu mobile -->
-                <div class="nav-links-mobile-cta">
-
-                    <a href="/telecharger" class="school-btn">
-                        Télécharger pour Windows
-                    </a>
-
-                </div>
-
-            </nav>
-
-
-            <!-- BUTTONS -->
-
-            <div class="nav-actions">
-
-                <a href="/telecharger" class="school-btn">
-                    <i class="fa-brands fa-windows" aria-hidden="true"></i>
-                    Télécharger
-                </a>
-
-            </div>
-
-
-            <!-- MOBILE MENU -->
-
-            <button class="mobile-menu" id="mobileMenuBtn" aria-label="Ouvrir le menu" aria-expanded="false">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-
-
-        </div>
-
-    </header>
-
-
-    <section class="hero" id="accueil">
-
-
-        <!-- BACKGROUND IMAGE -->
-        <div class="hero-background"></div>
-
-        <!-- OVERLAY -->
-        <div class="overlay"></div>
-
-
-        <!-- ========================= -->
-        <!-- MAIN HERO CONTENT -->
-        <!-- ========================= -->
-
-        <div class="hero-container">
-
-
-            <!-- LEFT SIDE -->
-
-            <div class="hero-content">
-
-
-                <!-- TRIAL BADGE -->
-
-                <div class="trial-badge">
-
-                    <i class="fa-solid fa-gift"></i>
-
-                    <span>
-                        15 jours d'essai gratuit
-                    </span>
-
-                </div>
-
-
-
-                <!-- TITLE -->
-
-                <h1>
-
-                    Gérez votre école
-
-                    <br>
-
-                    en toute
-
-                    <span>
-                        simplicité
-                    </span>
-
-                </h1>
-
-
-
-                <!-- DESCRIPTION -->
-
-                <p class="hero-description">
-
-                    <span>ÉcolePro</span> est le logiciel Windows qui gère les élèves,
-                    les paiements, les notes et les bulletins de votre école.
-
-                    <br><br>
-
-                    Vous tapez les notes : il calcule les moyennes et le rang,
-                    puis prépare les bulletins à imprimer. Même sans Internet.
-
-                </p>
-
-
-
-                <!-- BUTTONS -->
-
-                <div class="hero-buttons">
-
-                    <!-- /telecharger renvoie au fichier .exe : adresse à régler dans vercel.json -->
-                    <a href="/telecharger" class="main-button download-button">
-
-                        <i class="fa-brands fa-windows" aria-hidden="true"></i>
-                        Télécharger pour Windows
-
-                    </a>
-
-
-                    <a href="#fonctionnalites" class="demo-button">
-
-                        <span class="play-icon">
-
-                            <i class="fa-solid fa-play"></i>
-
-                        </span>
-
-                        Voir les fonctionnalités
-
-                    </a>
-
-                </div>
-
-
-
-                <p class="download-note">
-                    Version 1.2.1, 106 Mo. Pour PC avec Windows 10 ou 11 (64 bits).
-                    Le logiciel marche ensuite sans Internet.
-                </p>
-
-                <details class="download-help">
-                    <summary>Windows affiche un avertissement ?</summary>
-                    <p>C'est normal pour un nouveau logiciel. Si vous l'avez téléchargé ici, cliquez sur
-                    « Informations complémentaires », puis « Exécuter quand même ».</p>
-                </details>
-
-
-
-                <!-- TRUST ITEMS -->
-
-                <div class="trust-items">
-
-
-                    <div class="trust-item">
-
-                        <div class="trust-icon">
-
-                            <i class="fa-solid fa-circle-check"></i>
-
-                        </div>
-
-                        <span>
-                            15 jours gratuits
-                        </span>
-
-                    </div>
-
-
-
-                    <div class="trust-item">
-
-                        <div class="trust-icon">
-
-                            <i class="fa-solid fa-credit-card"></i>
-
-                        </div>
-
-                        <span>
-                            Sans carte bancaire
-                        </span>
-
-                    </div>
-
-
-
-                    <div class="trust-item">
-
-                        <div class="trust-icon">
-
-                            <i class="fa-solid fa-circle-check"></i>
-
-                        </div>
-
-                        <span>
-                            Aucun compte à créer en ligne
-                        </span>
-
-                    </div>
-
-
-                </div>
-
-
-            </div>
-
-
-
-            <!-- ========================= -->
-            <!-- RIGHT SIDE -->
-            <!-- ========================= -->
-
-            <div class="hero-visual">
-
-
-                <!-- DASHBOARD IMAGE -->
-
-                <div class="dashboard-frame">
-
-                    <img
-                        src="images/logiciel.webp"
-                        alt="Page Accueil du logiciel ÉcolePro, avec une école d'exemple"
-                        class="dashboard-image"
-                        width="1280" height="800"
-                        loading="eager">
-
-                </div>
-
-
-            </div>
-
-
-        </div>
-
-
-
-        <!-- ========================= -->
-        <!-- BOTTOM FEATURES -->
-        <!-- ========================= -->
-
-        <div class="bottom-features">
-
-
-            <div class="bottom-feature">
-
-
-                <div class="feature-circle">
-
-                    <i class="fa-solid fa-shield-halved"></i>
-
-                </div>
-
-
-                <div>
-
-                    <h3>Accès protégé</h3>
-
-                    <p>
-                        Chaque personne a son compte, avec les droits que vous choisissez.
-                    </p>
-
-                </div>
-
-
-            </div>
-
-
-
-            <div class="bottom-feature">
-
-
-                <div class="feature-circle">
-
-                    <i class="fa-solid fa-wifi"></i>
-
-                </div>
-
-
-                <div>
-
-                    <h3>Sans Internet</h3>
-
-                    <p>
-                        Une fois installé, le logiciel marche sans connexion.
-                    </p>
-
-                </div>
-
-
-            </div>
-
-
-
-            <div class="bottom-feature">
-
-
-                <div class="feature-circle">
-
-                    <i class="fa-solid fa-computer"></i>
-
-                </div>
-
-
-                <div>
-
-                    <h3>Données chez vous</h3>
-
-                    <p>
-                        Tout reste sur le PC de votre école.
-                    </p>
-
-                </div>
-
-
-            </div>
-
-
-
-            <div class="bottom-feature">
-
-
-                <div class="feature-circle">
-
-                    <i class="fa-solid fa-floppy-disk"></i>
-
-                </div>
-
-
-                <div>
-
-                    <h3>Sauvegarde chaque jour</h3>
-
-                    <p>
-                        Une copie de vos données est faite chaque jour sur le PC.
-                    </p>
-
-                </div>
-
-
-            </div>
-
-
-
-            <div class="bottom-feature last-feature">
-
-
-                <div class="feature-circle purple">
-
-                    <i class="fa-solid fa-coins"></i>
-
-                </div>
-
-
-                <div>
-
-                    <h3>Pensé pour le Niger</h3>
-
-                    <p>
-                        Francs CFA, trimestres ou semestres, reçus numérotés.
-                    </p>
-
-                </div>
-
-
-            </div>
-
-
-        </div>
-
-
-    </section>
-
-
-
-    <!-- ========================= -->
-    <!-- FONCTIONNALITÉS -->
-    <!-- ========================= -->
-
-    <section class="section" id="fonctionnalites">
-        <div class="section-inner">
-
-            <div class="section-header reveal">
-                <h2>Tout ce dont votre école a besoin, au même endroit</h2>
-                <p>Élèves, paiements, notes et bulletins : arrêtez de jongler entre les cahiers et les tableurs.</p>
-            </div>
-
-            <div class="features-grid reveal-stagger">
-
-                <div class="feature-panel">
-                    <div class="feature-circle">
-                        <i class="fa-solid fa-user-graduate"></i>
-                    </div>
-                    <h3>Élèves</h3>
-                    <p>Inscription, photo, contact du parent et carte scolaire. Vous retrouvez la fiche de chaque élève en quelques secondes.</p>
-                </div>
-
-                <div class="feature-panel">
-                    <div class="feature-circle">
-                        <i class="fa-solid fa-school"></i>
-                    </div>
-                    <h3>Classes et enseignants</h3>
-                    <p>Les classes, les matières avec leurs coefficients et la liste du personnel.</p>
-                </div>
-
-                <div class="feature-panel">
-                    <div class="feature-circle purple">
-                        <i class="fa-solid fa-file-lines"></i>
-                    </div>
-                    <h3>Notes</h3>
-                    <p>Vous tapez les notes de la classe. Les moyennes se calculent avec les coefficients.</p>
-                </div>
-
-                <div class="feature-panel">
-                    <div class="feature-circle">
-                        <i class="fa-solid fa-award"></i>
-                    </div>
-                    <h3>Bulletins</h3>
-                    <p>Rang, mention, appréciation et absences. Vous imprimez un bulletin ou toute la classe.</p>
-                </div>
-
-                <div class="feature-panel">
-                    <div class="feature-circle">
-                        <i class="fa-solid fa-money-bill-wave"></i>
-                    </div>
-                    <h3>Paiements</h3>
-                    <p>Encaissement, reçu numéroté à imprimer, et la liste de qui doit combien.</p>
-                </div>
-
-                <div class="feature-panel">
-                    <div class="feature-circle purple">
-                        <i class="fa-solid fa-users-gear"></i>
-                    </div>
-                    <h3>Comptes du personnel</h3>
-                    <p>Le caissier voit les paiements, un autre voit les notes. Le directeur décide.</p>
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-
-
-    <!-- ========================= -->
-    <!-- TARIFS -->
-    <!-- ========================= -->
-
-    <section class="section section--tinted" id="tarifs">
-        <div class="section-inner">
-
-            <div class="section-header center reveal">
-                <h2>Un abonnement adapté à la taille de votre école</h2>
-                <p>15 jours d'essai gratuit. Ensuite, une clé de licence débloque le logiciel pour votre école.</p>
-            </div>
-
-            <div class="pricing-grid reveal-stagger">
-
-                <div class="price-card">
-                    <h3>Starter</h3>
-                    <p class="price-audience">Pour les petites écoles</p>
-                    <div class="price-amount">10 000 FCFA <span>/ mois</span></div>
-                    <p class="price-note">Jusqu'à 200 élèves</p>
-                    <ul class="price-features">
-                        <li><i class="fa-solid fa-check"></i> Élèves, classes et enseignants</li>
-                        <li><i class="fa-solid fa-check"></i> Paiements et reçus</li>
-                        <li><i class="fa-solid fa-check"></i> Notes et bulletins</li>
-                        <li><i class="fa-solid fa-check"></i> Fonctionne sans Internet</li>
-                    </ul>
-                    <a href="/telecharger" class="price-cta">Essayer gratuitement</a>
-                </div>
-
-                <div class="price-card price-card--featured">
-                    <div class="price-badge">
-                        <i class="fa-solid fa-star"></i>
-                        Recommandé
-                    </div>
-                    <h3>Pro</h3>
-                    <p class="price-audience">Pour les écoles moyennes</p>
-                    <div class="price-amount">15 000 FCFA <span>/ mois</span></div>
-                    <p class="price-note">Jusqu'à 1 000 élèves</p>
-                    <ul class="price-features">
-                        <li><i class="fa-solid fa-check"></i> Élèves, classes et enseignants</li>
-                        <li><i class="fa-solid fa-check"></i> Paiements et reçus</li>
-                        <li><i class="fa-solid fa-check"></i> Notes et bulletins</li>
-                        <li><i class="fa-solid fa-check"></i> Fonctionne sans Internet</li>
-                    </ul>
-                    <a href="/telecharger" class="price-cta">Essayer gratuitement</a>
-                </div>
-
-                <div class="price-card">
-                    <h3>Premium</h3>
-                    <p class="price-audience">Pour les grandes écoles</p>
-                    <div class="price-amount">20 000 FCFA <span>/ mois</span></div>
-                    <p class="price-note">Plus de 1 000 élèves</p>
-                    <ul class="price-features">
-                        <li><i class="fa-solid fa-check"></i> Élèves, classes et enseignants</li>
-                        <li><i class="fa-solid fa-check"></i> Paiements et reçus</li>
-                        <li><i class="fa-solid fa-check"></i> Notes et bulletins</li>
-                        <li><i class="fa-solid fa-check"></i> Fonctionne sans Internet</li>
-                    </ul>
-                    <a href="/telecharger" class="price-cta">Essayer gratuitement</a>
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-
-
-    <!-- ========================= -->
-    <!-- À PROPOS -->
-    <!-- ========================= -->
-
-    <section class="section" id="apropos">
-        <div class="section-inner">
-
-            <div class="about-grid">
-
-                <div class="about-text reveal">
-                    <div class="section-header" style="margin-bottom: 26px;">
-                        <h2>Conçu pour les écoles d'Afrique de l'Ouest</h2>
-                    </div>
-                    <p>
-                        ÉcolePro est né d'un constat simple : la plupart des écoles gèrent encore
-                        leurs élèves, leurs notes et leurs paiements sur papier ou dans des
-                        tableurs dispersés. Chaque rentrée, les mêmes tâches recommencent à zéro.
-                    </p>
-                    <p>
-                        ÉcolePro est pensé pour les réalités du terrain : une connexion parfois
-                        absente, des frais payés en plusieurs fois, et des directeurs qui n'ont pas
-                        le temps d'apprendre un logiciel compliqué.
-                    </p>
-                    <p>
-                        Notre but : que les écoles passent moins de temps sur l'administratif et plus de temps auprès des élèves.
-                    </p>
-                </div>
-
-                <div class="about-stats reveal-stagger">
-                    <div class="stat-card">
-                        <div class="stat-number" data-count="15">0</div>
-                        <div class="stat-label">Jours d'essai gratuit</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number" data-count="0" data-suffix=" FCFA">0 FCFA</div>
-                        <div class="stat-label">Pour commencer</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-
-    <!-- ========================= -->
-    <!-- CONTACT -->
-    <!-- ========================= -->
-
-    <section class="section" id="contact">
-        <div class="section-inner">
-
-            <div class="section-header reveal">
-                <h2>Une question ? Parlons-en</h2>
-                <p>Écrivez-nous : nous vous répondons du lundi au samedi.</p>
-            </div>
-
-            <div class="contact-grid">
-
-                <div class="contact-info-list reveal">
-
-                    <div class="contact-info-item">
-                        <div class="feature-circle">
-                            <i class="fa-solid fa-envelope"></i>
-                        </div>
-                        <div>
-                            <h4>Email</h4>
-                            <p>contact@ecolepro.africa</p>
-                        </div>
-                    </div>
-
-                    <div class="contact-info-item">
-                        <div class="feature-circle purple">
-                            <i class="fa-solid fa-location-dot"></i>
-                        </div>
-                        <div>
-                            <h4>Adresse</h4>
-                            <p>Niamey, Niger</p>
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-
-
-    <!-- ========================= -->
-    <!-- FOOTER -->
-    <!-- ========================= -->
-
-    <footer class="site-footer">
-
-        <div class="footer-grid">
-
-            <div class="footer-brand">
-
-                <a href="#accueil" class="logo">
-                    <div class="logo-icon">
-                        <i class="fa-solid fa-book-open"></i>
-                    </div>
-                    <div class="logo-text">
-                        <strong>ÉcolePro</strong>
-                    </div>
-                </a>
-
-                <p>Le logiciel Windows pour gérer les élèves, les paiements, les notes et les bulletins de votre école.</p>
-
-            </div>
-
-            <div class="footer-col">
-                <h5>Produit</h5>
-                <ul>
-                    <li><a href="#fonctionnalites">Fonctionnalités</a></li>
-                    <li><a href="#tarifs">Tarifs</a></li>
-                    <li><a href="/telecharger">Télécharger pour Windows</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-col">
-                <h5>Ressources</h5>
-                <ul>
-                    <li><a href="#apropos">À propos</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </div>
-
-        </div>
-
-        <div class="footer-bottom">
-            <span>&copy; 2026 ÉcolePro. Tous droits réservés.</span>
-            <span>Conçu pour les écoles d'Afrique de l'Ouest</span>
-        </div>
-
-    </footer>
-
-
-    <!-- BOUTON RETOUR EN HAUT -->
-    <button class="back-to-top" id="backToTop" aria-label="Retour en haut">
-        <i class="fa-solid fa-arrow-up"></i>
-    </button>
-
-
-    <script src="script.js"></script>
-
-
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="hero">
+  <header class="nav">
+    <a class="logo" href="#haut" aria-label="ÉcolePro, haut de page"><img src="images/icon-192.png" alt="" width="34" height="34">École<b>Pro</b></a>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="liens">Menu</button>
+    <nav id="liens">
+      <a href="#logiciel">Le logiciel</a><a href="#etapes">Comment ça marche</a><a href="#tarifs">Tarifs</a><a href="#questions">Questions</a><a href="#contact">Contact</a>
+      <a class="btn small" href="/telecharger">Télécharger</a>
+    </nav>
+  </header>
+  <div class="intro" id="haut">
+    <h1>Gérez votre école,<br>même sans Internet.</h1>
+    <p>Élèves, paiements, notes et bulletins dans un seul logiciel, installé sur votre ordinateur.</p>
+    <div class="actions"><a class="btn" href="/telecharger"><svg class="win" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M1 3.2 8.6 2v7.3H1zm8.8-1.4L19 .4v8.9H9.8zM1 10.7h7.6V18L1 16.8zm8.8 0H19v8.9l-9.2-1.4z"/></svg>Télécharger pour Windows</a><a class="btn clair" href="#logiciel">Voir le logiciel</a></div>
+    <p class="note">15 jours gratuits. Windows 10 ou 11 (64 bits), 106&nbsp;Mo.</p>
+  </div>
+  <svg class="classe" viewBox="0 60 1360 580" role="img" aria-label="Un groupe d'élèves souriants tient un bulletin imprimé avec ÉcolePro"><defs><radialGradient id="g1" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#ffc93c"/><stop offset="1" stop-color="#ef9f0c"/></radialGradient><radialGradient id="g2" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#4a3231"/><stop offset="1" stop-color="#1c1114"/></radialGradient><linearGradient id="g3" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#e25f12"/></linearGradient><radialGradient id="g4" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#8b563a"/><stop offset="1" stop-color="#6e412a"/></radialGradient><radialGradient id="g5" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#8b563a"/><stop offset="1" stop-color="#4f2b19"/></radialGradient><radialGradient id="g6" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#7a4a25"/><stop offset="1" stop-color="#2a1408"/></radialGradient><radialGradient id="g7" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#7a4a25"/><stop offset="1" stop-color="#2a1408"/></radialGradient><radialGradient id="g8" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#4a3231"/><stop offset="1" stop-color="#1c1114"/></radialGradient><linearGradient id="g9" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#1fa7a5"/><stop offset="1" stop-color="#0f7476"/></linearGradient><radialGradient id="g10" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#ab6f48"/><stop offset="1" stop-color="#8f5836"/></radialGradient><radialGradient id="g11" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#ab6f48"/><stop offset="1" stop-color="#6d3d22"/></radialGradient><radialGradient id="g12" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#7a4a25"/><stop offset="1" stop-color="#2a1408"/></radialGradient><radialGradient id="g13" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#7a4a25"/><stop offset="1" stop-color="#2a1408"/></radialGradient><radialGradient id="g14" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#4a3231"/><stop offset="1" stop-color="#1c1114"/></radialGradient><linearGradient id="g15" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#f2607a"/><stop offset="1" stop-color="#c9334f"/></linearGradient><radialGradient id="g16" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#e0a677"/><stop offset="1" stop-color="#c98a5b"/></radialGradient><radialGradient id="g17" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#e0a677"/><stop offset="1" stop-color="#a9683d"/></radialGradient><radialGradient id="g18" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#7a4a25"/><stop offset="1" stop-color="#2a1408"/></radialGradient><radialGradient id="g19" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#7a4a25"/><stop offset="1" stop-color="#2a1408"/></radialGradient><radialGradient id="g20" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#c4875a"/><stop offset="1" stop-color="#a86c42"/></radialGradient><linearGradient id="g21" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#1fa7a5"/><stop offset="1" stop-color="#0f7476"/></linearGradient><radialGradient id="g22" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#4a3231"/><stop offset="1" stop-color="#1c1114"/></radialGradient><linearGradient id="g23" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#1fa7a5"/><stop offset="1" stop-color="#0f7476"/></linearGradient><linearGradient id="g24" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffb81c"/><stop offset="1" stop-color="#d98a00"/></linearGradient><radialGradient id="g25" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#c4875a"/><stop offset="1" stop-color="#a86c42"/></radialGradient><radialGradient id="g26" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#c4875a"/><stop offset="1" stop-color="#844d2a"/></radialGradient><radialGradient id="g27" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#7a4a25"/><stop offset="1" stop-color="#2a1408"/></radialGradient><radialGradient id="g28" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#7a4a25"/><stop offset="1" stop-color="#2a1408"/></radialGradient><radialGradient id="g29" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#4a3231"/><stop offset="1" stop-color="#1c1114"/></radialGradient><radialGradient id="g30" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#553a37"/><stop offset="1" stop-color="#1c1114"/></radialGradient><linearGradient id="g31" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffc93c"/><stop offset="1" stop-color="#ef9f0c"/></linearGradient><linearGradient id="g32" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#3b5fc4"/><stop offset="1" stop-color="#24408f"/></linearGradient><radialGradient id="g33" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#8b563a"/><stop offset="1" stop-color="#6e412a"/></radialGradient><radialGradient id="g34" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#8b563a"/><stop offset="1" stop-color="#4f2b19"/></radialGradient><radialGradient id="g35" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#7a4a25"/><stop offset="1" stop-color="#2a1408"/></radialGradient><radialGradient id="g36" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#7a4a25"/><stop offset="1" stop-color="#2a1408"/></radialGradient><radialGradient id="g37" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#8b563a"/><stop offset="1" stop-color="#6e412a"/></radialGradient><linearGradient id="g38" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffc93c"/><stop offset="1" stop-color="#ef9f0c"/></linearGradient><radialGradient id="g39" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#6a4fd0"/><stop offset="1" stop-color="#43289c"/></radialGradient><linearGradient id="g40" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e2f5"/></linearGradient><radialGradient id="g41" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#e0a677"/><stop offset="1" stop-color="#c98a5b"/></radialGradient><radialGradient id="g42" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#e0a677"/><stop offset="1" stop-color="#a9683d"/></radialGradient><radialGradient id="g43" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#7a4a25"/><stop offset="1" stop-color="#2a1408"/></radialGradient><radialGradient id="g44" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#7a4a25"/><stop offset="1" stop-color="#2a1408"/></radialGradient><radialGradient id="g45" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#4a3231"/><stop offset="1" stop-color="#1c1114"/></radialGradient><linearGradient id="g46" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#3b5fc4"/><stop offset="1" stop-color="#24408f"/></linearGradient><radialGradient id="g47" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#ab6f48"/><stop offset="1" stop-color="#8f5836"/></radialGradient><radialGradient id="g48" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#ab6f48"/><stop offset="1" stop-color="#6d3d22"/></radialGradient><radialGradient id="g49" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#7a4a25"/><stop offset="1" stop-color="#2a1408"/></radialGradient><radialGradient id="g50" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#7a4a25"/><stop offset="1" stop-color="#2a1408"/></radialGradient><radialGradient id="g51" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#e0a677"/><stop offset="1" stop-color="#c98a5b"/></radialGradient><radialGradient id="g52" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#ab6f48"/><stop offset="1" stop-color="#8f5836"/></radialGradient></defs><g transform="translate(415,248) scale(0.66)"><path d="M-30,80 h60 v60 q-30,26 -60,0Z" fill="#4f2b19"/><path d="M-190,420 C-186,220 -160,150 -72,130 C-40,150 40,150 72,130 C160,150 186,220 190,420Z" fill="url(#g3)"/><g transform="rotate(-6)"><ellipse cy="-40" rx="104" ry="80" fill="#1c1114"/><ellipse cx="-98" cy="4" rx="19" ry="27" fill="#4f2b19"/><ellipse cx="98" cy="4" rx="19" ry="27" fill="#4f2b19"/><path d="M0,-118 C66,-118 100,-72 100,-8 C100,58 58,112 0,112 C-58,112 -100,58 -100,-8 C-100,-72 -66,-118 0,-118Z" fill="url(#g4)"/><path d="M-92,40 C-70,96 -36,112 0,112 C46,112 84,80 97,22 C86,66 48,92 0,92 C-40,92 -74,74 -92,40Z" fill="#4f2b19" opacity=".45"/><ellipse cx="-62" cy="38" rx="22" ry="15" fill="#e2564a" opacity=".22"/><ellipse cx="62" cy="38" rx="22" ry="15" fill="#e2564a" opacity=".22"/><g transform="translate(-41,-10)"><ellipse rx="25" ry="29" fill="#fff"/><ellipse cy="-6" rx="25" ry="25" fill="#1b1020" opacity=".07"/>
+<circle cx="4" cy="1" r="16.5" fill="url(#g6)"/><circle cx="4" cy="1" r="8.5" fill="#0d0608"/><circle cx="10" cy="-6" r="5.4" fill="#fff"/><circle cx="-2" cy="7" r="2.4" fill="#fff" opacity=".7"/>
+<path d="M-27,-8 C-22,-34 22,-34 27,-8" fill="none" stroke="#160b0c" stroke-width="6.5" stroke-linecap="round"/></g><g transform="translate(41,-10)"><ellipse rx="25" ry="29" fill="#fff"/><ellipse cy="-6" rx="25" ry="25" fill="#1b1020" opacity=".07"/>
+<circle cx="4" cy="1" r="16.5" fill="url(#g7)"/><circle cx="4" cy="1" r="8.5" fill="#0d0608"/><circle cx="10" cy="-6" r="5.4" fill="#fff"/><circle cx="-2" cy="7" r="2.4" fill="#fff" opacity=".7"/>
+<path d="M-27,-8 C-22,-34 22,-34 27,-8" fill="none" stroke="#160b0c" stroke-width="6.5" stroke-linecap="round"/></g><path d="M-68,-56 C-56,-70 -30,-70 -18,-58" fill="none" stroke="#160b0c" stroke-width="11" stroke-linecap="round"/><path d="M68,-56 C56,-70 30,-70 18,-58" fill="none" stroke="#160b0c" stroke-width="11" stroke-linecap="round"/><ellipse cx="0" cy="25" rx="17" ry="13" fill="url(#g5)"/><ellipse cx="-5" cy="20" rx="6" ry="4" fill="#fff" opacity=".28"/><path d="M-44,48 C-20,56 20,56 44,48 C42,84 22,98 0,98 C-22,98 -42,84 -44,48Z" fill="#5c1220"/><path d="M-40,50 C-20,57 20,57 40,50 C39,60 36,65 33,67 C14,72 -14,72 -33,67 C-36,65 -39,60 -40,50Z" fill="#fff"/><path d="M-22,90 C-12,78 12,78 22,90 C10,99 -10,99 -22,90Z" fill="#e4596b"/><path d="M-101,0 C-104,-40 -98,-70 -90,-84 L90,-84 C98,-70 104,-40 101,0 C96,-30 92,-50 84,-62 L-84,-62 C-92,-50 -96,-30 -101,0Z" fill="url(#g2)"/><path d="M-106,-68 C-108,-132 -58,-166 0,-166 C58,-166 108,-132 106,-68Z" fill="url(#g1)"/><path d="M-112,-66 C-70,-98 70,-98 130,-70 C142,-62 138,-50 122,-52 C60,-66 -40,-66 -104,-54 C-116,-54 -118,-60 -112,-66Z" fill="#ef9f0c"/><circle cy="-166" r="9" fill="#ef9f0c"/><path d="M-20,-108 h40 M-20,-122 h40" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/></g></g><g transform="translate(690,226) scale(0.62)"><path d="M-30,80 h60 v60 q-30,26 -60,0Z" fill="#6d3d22"/><path d="M-190,420 C-186,220 -160,150 -72,130 C-40,150 40,150 72,130 C160,150 186,220 190,420Z" fill="url(#g9)"/><path d="M-72,130 C-60,120 -44,116 -34,116 L0,158 L-34,186 C-54,168 -68,150 -72,130Z M72,130 C60,120 44,116 34,116 L0,158 L34,186 C54,168 68,150 72,130Z" fill="#fff"/><path d="M0,158 V420" stroke="#000" stroke-opacity=".12" stroke-width="4"/><g transform="rotate(4)"><ellipse cy="-34" rx="103" ry="107" fill="#1c1114"/><ellipse cx="-98" cy="4" rx="19" ry="27" fill="#6d3d22"/><ellipse cx="98" cy="4" rx="19" ry="27" fill="#6d3d22"/><path d="M0,-118 C66,-118 100,-72 100,-8 C100,58 58,112 0,112 C-58,112 -100,58 -100,-8 C-100,-72 -66,-118 0,-118Z" fill="url(#g10)"/><path d="M-92,40 C-70,96 -36,112 0,112 C46,112 84,80 97,22 C86,66 48,92 0,92 C-40,92 -74,74 -92,40Z" fill="#6d3d22" opacity=".45"/><ellipse cx="-62" cy="38" rx="22" ry="15" fill="#e2564a" opacity=".22"/><ellipse cx="62" cy="38" rx="22" ry="15" fill="#e2564a" opacity=".22"/><g transform="translate(-41,-10)"><ellipse rx="25" ry="29" fill="#fff"/><ellipse cy="-6" rx="25" ry="25" fill="#1b1020" opacity=".07"/>
+<circle cx="-2" cy="1" r="16.5" fill="url(#g12)"/><circle cx="-2" cy="1" r="8.5" fill="#0d0608"/><circle cx="4" cy="-6" r="5.4" fill="#fff"/><circle cx="-8" cy="7" r="2.4" fill="#fff" opacity=".7"/>
+<path d="M-27,-8 C-22,-34 22,-34 27,-8" fill="none" stroke="#160b0c" stroke-width="6.5" stroke-linecap="round"/></g><g transform="translate(41,-10)"><ellipse rx="25" ry="29" fill="#fff"/><ellipse cy="-6" rx="25" ry="25" fill="#1b1020" opacity=".07"/>
+<circle cx="-2" cy="1" r="16.5" fill="url(#g13)"/><circle cx="-2" cy="1" r="8.5" fill="#0d0608"/><circle cx="4" cy="-6" r="5.4" fill="#fff"/><circle cx="-8" cy="7" r="2.4" fill="#fff" opacity=".7"/>
+<path d="M-27,-8 C-22,-34 22,-34 27,-8" fill="none" stroke="#160b0c" stroke-width="6.5" stroke-linecap="round"/></g><path d="M-68,-56 C-56,-70 -30,-70 -18,-58" fill="none" stroke="#160b0c" stroke-width="11" stroke-linecap="round"/><path d="M68,-56 C56,-70 30,-70 18,-58" fill="none" stroke="#160b0c" stroke-width="11" stroke-linecap="round"/><ellipse cx="0" cy="25" rx="17" ry="13" fill="url(#g11)"/><ellipse cx="-5" cy="20" rx="6" ry="4" fill="#fff" opacity=".28"/><path d="M-44,48 C-20,56 20,56 44,48 C42,84 22,98 0,98 C-22,98 -42,84 -44,48Z" fill="#5c1220"/><path d="M-40,50 C-20,57 20,57 40,50 C39,60 36,65 33,67 C14,72 -14,72 -33,67 C-36,65 -39,60 -40,50Z" fill="#fff"/><path d="M-22,90 C-12,78 12,78 22,90 C10,99 -10,99 -22,90Z" fill="#e4596b"/><path d="M-101,-20 C-112,-92 -66,-142 0,-142 C66,-142 112,-92 101,-20 C97,-52 90,-72 78,-82 C40,-98 -40,-98 -78,-82 C-90,-72 -97,-52 -101,-20Z" fill="url(#g8)"/><g fill="#fff" fill-opacity=".14" stroke="#2c2f4a" stroke-width="8"><rect x="-79" y="-46" width="70" height="66" rx="34"/><rect x="9" y="-46" width="70" height="66" rx="34"/></g><path d="M-9,-20 Q0,-28 9,-20 M-79,-24 L-99,-16 M79,-24 L99,-16" fill="none" stroke="#2c2f4a" stroke-width="8" stroke-linecap="round"/><path d="M-68,-30 l14,-9 M20,-30 l14,-9" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".65"/></g></g><g transform="translate(965,246) scale(0.66)"><path d="M-30,80 h60 v60 q-30,26 -60,0Z" fill="#a9683d"/><path d="M-190,420 C-186,220 -160,150 -72,130 C-40,150 40,150 72,130 C160,150 186,220 190,420Z" fill="url(#g15)"/><path d="M-72,130 C-60,120 -44,116 -34,116 L0,158 L-34,186 C-54,168 -68,150 -72,130Z M72,130 C60,120 44,116 34,116 L0,158 L34,186 C54,168 68,150 72,130Z" fill="#fff"/><path d="M0,158 V420" stroke="#000" stroke-opacity=".12" stroke-width="4"/><g transform="rotate(6)"><circle cx="-128" cy="-104" r="50" fill="url(#g14)"/><rect x="-108" y="-104" width="20" height="26" rx="9" transform="rotate(35 -98 -92)" fill="#ef4f6b"/><circle cx="128" cy="-104" r="50" fill="url(#g14)"/><rect x="88" y="-104" width="20" height="26" rx="9" transform="rotate(-35 98 -92)" fill="#ef4f6b"/><ellipse cy="-32" rx="103" ry="105" fill="#1c1114"/><ellipse cx="-98" cy="4" rx="19" ry="27" fill="#a9683d"/><ellipse cx="98" cy="4" rx="19" ry="27" fill="#a9683d"/><path d="M0,-118 C66,-118 100,-72 100,-8 C100,58 58,112 0,112 C-58,112 -100,58 -100,-8 C-100,-72 -66,-118 0,-118Z" fill="url(#g16)"/><path d="M-92,40 C-70,96 -36,112 0,112 C46,112 84,80 97,22 C86,66 48,92 0,92 C-40,92 -74,74 -92,40Z" fill="#a9683d" opacity=".45"/><ellipse cx="-62" cy="38" rx="22" ry="15" fill="#e2564a" opacity=".22"/><ellipse cx="62" cy="38" rx="22" ry="15" fill="#e2564a" opacity=".22"/><g transform="translate(-41,-10)"><ellipse rx="25" ry="29" fill="#fff"/><ellipse cy="-6" rx="25" ry="25" fill="#1b1020" opacity=".07"/>
+<circle cx="-5" cy="1" r="16.5" fill="url(#g18)"/><circle cx="-5" cy="1" r="8.5" fill="#0d0608"/><circle cx="1" cy="-6" r="5.4" fill="#fff"/><circle cx="-11" cy="7" r="2.4" fill="#fff" opacity=".7"/>
+<path d="M-27,-8 C-22,-34 22,-34 27,-8" fill="none" stroke="#160b0c" stroke-width="6.5" stroke-linecap="round"/></g><g transform="translate(41,-10)"><ellipse rx="25" ry="29" fill="#fff"/><ellipse cy="-6" rx="25" ry="25" fill="#1b1020" opacity=".07"/>
+<circle cx="-5" cy="1" r="16.5" fill="url(#g19)"/><circle cx="-5" cy="1" r="8.5" fill="#0d0608"/><circle cx="1" cy="-6" r="5.4" fill="#fff"/><circle cx="-11" cy="7" r="2.4" fill="#fff" opacity=".7"/>
+<path d="M-27,-8 C-22,-34 22,-34 27,-8" fill="none" stroke="#160b0c" stroke-width="6.5" stroke-linecap="round"/></g><path d="M-68,-18 l-11,-8 M-64,-27 l-9,-11 M68,-18 l11,-8 M64,-27 l9,-11" stroke="#160b0c" stroke-width="5" stroke-linecap="round"/><path d="M-68,-56 C-56,-70 -30,-70 -18,-58" fill="none" stroke="#160b0c" stroke-width="7" stroke-linecap="round"/><path d="M68,-56 C56,-70 30,-70 18,-58" fill="none" stroke="#160b0c" stroke-width="7" stroke-linecap="round"/><ellipse cx="0" cy="25" rx="17" ry="13" fill="url(#g17)"/><ellipse cx="-5" cy="20" rx="6" ry="4" fill="#fff" opacity=".28"/><path d="M-44,48 C-20,56 20,56 44,48 C42,84 22,98 0,98 C-22,98 -42,84 -44,48Z" fill="#5c1220"/><path d="M-40,50 C-20,57 20,57 40,50 C39,60 36,65 33,67 C14,72 -14,72 -33,67 C-36,65 -39,60 -40,50Z" fill="#fff"/><path d="M-22,90 C-12,78 12,78 22,90 C10,99 -10,99 -22,90Z" fill="#e4596b"/><path d="M-101,-14 C-110,-92 -64,-138 0,-138 C64,-138 110,-92 101,-14 C92,-60 58,-88 0,-92 C-58,-88 -92,-60 -101,-14Z" fill="url(#g14)"/><path d="M0,-138 L0,-92 M-46,-130 Q-40,-108 -38,-89 M46,-130 Q40,-108 38,-89" stroke="#6b4c49" stroke-width="4" opacity=".7"/></g></g><g transform="translate(88,262) rotate(-14) scale(1,1)"><path d="M-40,50 L-52,330 L56,330 L42,50Z" fill="url(#g21)"/><path d="M-31,30 h62 v46 q-31,14 -62,0Z" fill="#844d2a"/><rect x="-17" y="-128" width="32" height="112" rx="16" fill="url(#g20)"/><path d="M-9,-117 q8,-7 15,0 v13 q-7,5 -15,0Z" fill="#f6d3bd" opacity=".75"/>
+<rect x="-46" y="-38" width="92" height="88" rx="36" fill="url(#g20)"/><g fill="none" stroke="#844d2a" stroke-width="4.5" stroke-linecap="round" opacity=".75"><path d="M18,-22 q24,-2 25,14"/><path d="M14,0 q28,-2 29,14"/><path d="M12,22 q26,-2 27,12"/></g><path d="M-44,2 C-30,-20 6,-16 16,4 C20,18 2,22 -10,18 C-24,16 -36,22 -42,20Z" fill="#c4875a" stroke="#844d2a" stroke-width="3.5" stroke-opacity=".5"/></g><g transform="translate(238,330) scale(0.98)"><path d="M-30,80 h60 v60 q-30,26 -60,0Z" fill="#844d2a"/><path d="M-190,420 C-186,220 -160,150 -72,130 C-40,150 40,150 72,130 C160,150 186,220 190,420Z" fill="url(#g23)"/><path d="M-72,130 C-60,120 -44,116 -34,116 L0,158 L-34,186 C-54,168 -68,150 -72,130Z M72,130 C60,120 44,116 34,116 L0,158 L34,186 C54,168 68,150 72,130Z" fill="#fff"/><path d="M0,158 V420" stroke="#000" stroke-opacity=".12" stroke-width="4"/><path d="M-88,134 C-122,150 -128,220 -124,420 L-88,420 C-94,230 -84,180 -62,137Z" fill="url(#g24)"/><path d="M88,134 C122,150 128,220 124,420 L88,420 C94,230 84,180 62,137Z" fill="url(#g24)"/><g transform="rotate(-5)"><ellipse cy="-34" rx="103" ry="107" fill="#1c1114"/><ellipse cx="-98" cy="4" rx="19" ry="27" fill="#844d2a"/><ellipse cx="98" cy="4" rx="19" ry="27" fill="#844d2a"/><path d="M0,-118 C66,-118 100,-72 100,-8 C100,58 58,112 0,112 C-58,112 -100,58 -100,-8 C-100,-72 -66,-118 0,-118Z" fill="url(#g25)"/><path d="M-92,40 C-70,96 -36,112 0,112 C46,112 84,80 97,22 C86,66 48,92 0,92 C-40,92 -74,74 -92,40Z" fill="#844d2a" opacity=".45"/><ellipse cx="-62" cy="38" rx="22" ry="15" fill="#e2564a" opacity=".22"/><ellipse cx="62" cy="38" rx="22" ry="15" fill="#e2564a" opacity=".22"/><g transform="translate(-41,-10)"><ellipse rx="25" ry="29" fill="#fff"/><ellipse cy="-6" rx="25" ry="25" fill="#1b1020" opacity=".07"/>
+<circle cx="5" cy="1" r="16.5" fill="url(#g27)"/><circle cx="5" cy="1" r="8.5" fill="#0d0608"/><circle cx="11" cy="-6" r="5.4" fill="#fff"/><circle cx="-1" cy="7" r="2.4" fill="#fff" opacity=".7"/>
+<path d="M-27,-8 C-22,-34 22,-34 27,-8" fill="none" stroke="#160b0c" stroke-width="6.5" stroke-linecap="round"/></g><g transform="translate(41,-10)"><ellipse rx="25" ry="29" fill="#fff"/><ellipse cy="-6" rx="25" ry="25" fill="#1b1020" opacity=".07"/>
+<circle cx="5" cy="1" r="16.5" fill="url(#g28)"/><circle cx="5" cy="1" r="8.5" fill="#0d0608"/><circle cx="11" cy="-6" r="5.4" fill="#fff"/><circle cx="-1" cy="7" r="2.4" fill="#fff" opacity=".7"/>
+<path d="M-27,-8 C-22,-34 22,-34 27,-8" fill="none" stroke="#160b0c" stroke-width="6.5" stroke-linecap="round"/></g><path d="M-68,-56 C-56,-70 -30,-70 -18,-58" fill="none" stroke="#160b0c" stroke-width="11" stroke-linecap="round"/><path d="M68,-56 C56,-70 30,-70 18,-58" fill="none" stroke="#160b0c" stroke-width="11" stroke-linecap="round"/><ellipse cx="0" cy="25" rx="17" ry="13" fill="url(#g26)"/><ellipse cx="-5" cy="20" rx="6" ry="4" fill="#fff" opacity=".28"/><path d="M-44,48 C-20,56 20,56 44,48 C42,84 22,98 0,98 C-22,98 -42,84 -44,48Z" fill="#5c1220"/><path d="M-40,50 C-20,57 20,57 40,50 C39,60 36,65 33,67 C14,72 -14,72 -33,67 C-36,65 -39,60 -40,50Z" fill="#fff"/><path d="M-22,90 C-12,78 12,78 22,90 C10,99 -10,99 -22,90Z" fill="#e4596b"/><path d="M-101,-20 C-112,-92 -66,-142 0,-142 C66,-142 112,-92 101,-20 C97,-52 90,-72 78,-82 C40,-98 -40,-98 -78,-82 C-90,-72 -97,-52 -101,-20Z" fill="url(#g22)"/><g fill="#fff" fill-opacity=".14" stroke="#23263f" stroke-width="8"><rect x="-79" y="-46" width="70" height="66" rx="16"/><rect x="9" y="-46" width="70" height="66" rx="16"/></g><path d="M-9,-20 Q0,-28 9,-20 M-79,-24 L-99,-16 M79,-24 L99,-16" fill="none" stroke="#23263f" stroke-width="8" stroke-linecap="round"/><path d="M-68,-30 l14,-9 M20,-30 l14,-9" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".65"/></g></g><g transform="translate(1130,322) scale(1.0)"><path d="M-30,80 h60 v60 q-30,26 -60,0Z" fill="#4f2b19"/><path d="M-190,420 C-186,220 -160,150 -72,130 C-40,150 40,150 72,130 C160,150 186,220 190,420Z" fill="url(#g31)"/><path d="M-72,130 C-60,120 -44,116 -34,116 L0,158 L-34,186 C-54,168 -68,150 -72,130Z M72,130 C60,120 44,116 34,116 L0,158 L34,186 C54,168 68,150 72,130Z" fill="#fff"/><path d="M0,158 V420" stroke="#000" stroke-opacity=".12" stroke-width="4"/><path d="M-88,134 C-122,150 -128,220 -124,420 L-88,420 C-94,230 -84,180 -62,137Z" fill="url(#g32)"/><path d="M88,134 C122,150 128,220 124,420 L88,420 C94,230 84,180 62,137Z" fill="url(#g32)"/><g transform="rotate(5)"><circle cx="-115.69745772313607" cy="-21.128616148496114" r="44" fill="url(#g29)"/><circle cx="-120.28667994001837" cy="-55.90874363068013" r="44" fill="url(#g29)"/><circle cx="-113.10140383779193" cy="-90.30625605247491" r="44" fill="url(#g29)"/><circle cx="-94.84497430410505" cy="-120.95408523647374" r="44" fill="url(#g29)"/><circle cx="-67.30445786173908" cy="-144.85220812616467" r="44" fill="url(#g29)"/><circle cx="-33.175712146134" cy="-159.66130994509172" r="44" fill="url(#g29)"/><circle cx="4.20050342311303" cy="-163.93177262613872" r="44" fill="url(#g29)"/><circle cx="41.1655444506775" cy="-157.24557352802174" r="44" fill="url(#g29)"/><circle cx="74.10101517019623" cy="-140.25720440395287" r="44" fill="url(#g29)"/><circle cx="99.78296223272481" cy="-114.62960518872364" r="44" fill="url(#g29)"/><circle cx="115.69745772313607" cy="-82.87138385150391" r="44" fill="url(#g29)"/><circle cx="120.28667994001837" cy="-48.09125636931989" r="44" fill="url(#g29)"/><circle cx="-70" cy="-120" r="52" fill="url(#g29)"/><circle cx="-70" cy="-84" r="52" fill="url(#g29)"/><circle cx="-24" cy="-120" r="52" fill="url(#g29)"/><circle cx="-24" cy="-84" r="52" fill="url(#g29)"/><circle cx="24" cy="-120" r="52" fill="url(#g29)"/><circle cx="24" cy="-84" r="52" fill="url(#g29)"/><circle cx="70" cy="-120" r="52" fill="url(#g29)"/><circle cx="70" cy="-84" r="52" fill="url(#g29)"/><ellipse cx="-98" cy="4" rx="19" ry="27" fill="#4f2b19"/><ellipse cx="98" cy="4" rx="19" ry="27" fill="#4f2b19"/><path d="M0,-118 C66,-118 100,-72 100,-8 C100,58 58,112 0,112 C-58,112 -100,58 -100,-8 C-100,-72 -66,-118 0,-118Z" fill="url(#g33)"/><path d="M-92,40 C-70,96 -36,112 0,112 C46,112 84,80 97,22 C86,66 48,92 0,92 C-40,92 -74,74 -92,40Z" fill="#4f2b19" opacity=".45"/><ellipse cx="-62" cy="38" rx="22" ry="15" fill="#e2564a" opacity=".22"/><ellipse cx="62" cy="38" rx="22" ry="15" fill="#e2564a" opacity=".22"/><g transform="translate(-41,-10)"><ellipse rx="25" ry="29" fill="#fff"/><ellipse cy="-6" rx="25" ry="25" fill="#1b1020" opacity=".07"/>
+<circle cx="-5" cy="1" r="16.5" fill="url(#g35)"/><circle cx="-5" cy="1" r="8.5" fill="#0d0608"/><circle cx="1" cy="-6" r="5.4" fill="#fff"/><circle cx="-11" cy="7" r="2.4" fill="#fff" opacity=".7"/>
+<path d="M-27,-8 C-22,-34 22,-34 27,-8" fill="none" stroke="#160b0c" stroke-width="6.5" stroke-linecap="round"/></g><g transform="translate(41,-10)"><ellipse rx="25" ry="29" fill="#fff"/><ellipse cy="-6" rx="25" ry="25" fill="#1b1020" opacity=".07"/>
+<circle cx="-5" cy="1" r="16.5" fill="url(#g36)"/><circle cx="-5" cy="1" r="8.5" fill="#0d0608"/><circle cx="1" cy="-6" r="5.4" fill="#fff"/><circle cx="-11" cy="7" r="2.4" fill="#fff" opacity=".7"/>
+<path d="M-27,-8 C-22,-34 22,-34 27,-8" fill="none" stroke="#160b0c" stroke-width="6.5" stroke-linecap="round"/></g><path d="M-68,-56 C-56,-70 -30,-70 -18,-58" fill="none" stroke="#160b0c" stroke-width="11" stroke-linecap="round"/><path d="M68,-56 C56,-70 30,-70 18,-58" fill="none" stroke="#160b0c" stroke-width="11" stroke-linecap="round"/><ellipse cx="0" cy="25" rx="17" ry="13" fill="url(#g34)"/><ellipse cx="-5" cy="20" rx="6" ry="4" fill="#fff" opacity=".28"/><path d="M-44,48 C-20,56 20,56 44,48 C42,84 22,98 0,98 C-22,98 -42,84 -44,48Z" fill="#5c1220"/><path d="M-40,50 C-20,57 20,57 40,50 C39,60 36,65 33,67 C14,72 -14,72 -33,67 C-36,65 -39,60 -40,50Z" fill="#fff"/><path d="M-22,90 C-12,78 12,78 22,90 C10,99 -10,99 -22,90Z" fill="#e4596b"/><circle cx="-84" cy="-90.56" r="25" fill="url(#g30)"/><circle cx="-60" cy="-94.4" r="25" fill="url(#g30)"/><circle cx="-36" cy="-98.24" r="25" fill="url(#g30)"/><circle cx="-12" cy="-102.08" r="25" fill="url(#g30)"/><circle cx="12" cy="-102.08" r="25" fill="url(#g30)"/><circle cx="36" cy="-98.24" r="25" fill="url(#g30)"/><circle cx="60" cy="-94.4" r="25" fill="url(#g30)"/><circle cx="84" cy="-90.56" r="25" fill="url(#g30)"/></g></g><g transform="translate(1290,300) rotate(12) scale(-1,1)"><path d="M-40,50 L-52,330 L56,330 L42,50Z" fill="url(#g38)"/><path d="M-31,30 h62 v46 q-31,14 -62,0Z" fill="#4f2b19"/><rect x="-36" y="-124" width="31" height="112" rx="15.5" transform="rotate(-10 -20 -20)" fill="url(#g37)"/><rect x="2" y="-128" width="31" height="112" rx="15.5" transform="rotate(10 16 -20)" fill="url(#g37)"/>
+<rect x="-46" y="-38" width="92" height="88" rx="36" fill="url(#g37)"/><g fill="none" stroke="#4f2b19" stroke-width="4.5" stroke-linecap="round" opacity=".75"><path d="M18,-22 q24,-2 25,14"/><path d="M14,0 q28,-2 29,14"/><path d="M12,22 q26,-2 27,12"/></g><path d="M-44,2 C-30,-20 6,-16 16,4 C20,18 2,22 -10,18 C-24,16 -36,22 -42,20Z" fill="#8b563a" stroke="#4f2b19" stroke-width="3.5" stroke-opacity=".5"/></g><g transform="translate(452,436) scale(0.98)"><path d="M-30,80 h60 v60 q-30,26 -60,0Z" fill="#a9683d"/><path d="M-190,420 C-186,220 -160,150 -72,130 C-40,150 40,150 72,130 C160,150 186,220 190,420Z" fill="url(#g40)"/><g transform="rotate(-4)"><path d="M-124,0 C-134,-108 -76,-156 0,-156 C76,-156 134,-108 124,0 C122,66 146,120 190,330 L-190,330 C-146,120 -122,66 -124,0Z" fill="url(#g39)"/><ellipse cx="-98" cy="4" rx="19" ry="27" fill="#a9683d"/><ellipse cx="98" cy="4" rx="19" ry="27" fill="#a9683d"/><path d="M0,-118 C66,-118 100,-72 100,-8 C100,58 58,112 0,112 C-58,112 -100,58 -100,-8 C-100,-72 -66,-118 0,-118Z" fill="url(#g41)"/><path d="M-92,40 C-70,96 -36,112 0,112 C46,112 84,80 97,22 C86,66 48,92 0,92 C-40,92 -74,74 -92,40Z" fill="#a9683d" opacity=".45"/><ellipse cx="-62" cy="38" rx="22" ry="15" fill="#e2564a" opacity=".22"/><ellipse cx="62" cy="38" rx="22" ry="15" fill="#e2564a" opacity=".22"/><g transform="translate(-41,-10)"><ellipse rx="25" ry="29" fill="#fff"/><ellipse cy="-6" rx="25" ry="25" fill="#1b1020" opacity=".07"/>
+<circle cx="6" cy="1" r="16.5" fill="url(#g43)"/><circle cx="6" cy="1" r="8.5" fill="#0d0608"/><circle cx="12" cy="-6" r="5.4" fill="#fff"/><circle cx="0" cy="7" r="2.4" fill="#fff" opacity=".7"/>
+<path d="M-27,-8 C-22,-34 22,-34 27,-8" fill="none" stroke="#160b0c" stroke-width="6.5" stroke-linecap="round"/></g><g transform="translate(41,-10)"><ellipse rx="25" ry="29" fill="#fff"/><ellipse cy="-6" rx="25" ry="25" fill="#1b1020" opacity=".07"/>
+<circle cx="6" cy="1" r="16.5" fill="url(#g44)"/><circle cx="6" cy="1" r="8.5" fill="#0d0608"/><circle cx="12" cy="-6" r="5.4" fill="#fff"/><circle cx="0" cy="7" r="2.4" fill="#fff" opacity=".7"/>
+<path d="M-27,-8 C-22,-34 22,-34 27,-8" fill="none" stroke="#160b0c" stroke-width="6.5" stroke-linecap="round"/></g><path d="M-68,-18 l-11,-8 M-64,-27 l-9,-11 M68,-18 l11,-8 M64,-27 l9,-11" stroke="#160b0c" stroke-width="5" stroke-linecap="round"/><path d="M-68,-56 C-56,-70 -30,-70 -18,-58" fill="none" stroke="#160b0c" stroke-width="7" stroke-linecap="round"/><path d="M68,-56 C56,-70 30,-70 18,-58" fill="none" stroke="#160b0c" stroke-width="7" stroke-linecap="round"/><ellipse cx="0" cy="25" rx="17" ry="13" fill="url(#g42)"/><ellipse cx="-5" cy="20" rx="6" ry="4" fill="#fff" opacity=".28"/><path d="M-44,48 C-20,56 20,56 44,48 C42,84 22,98 0,98 C-22,98 -42,84 -44,48Z" fill="#5c1220"/><path d="M-40,50 C-20,57 20,57 40,50 C39,60 36,65 33,67 C14,72 -14,72 -33,67 C-36,65 -39,60 -40,50Z" fill="#fff"/><path d="M-22,90 C-12,78 12,78 22,90 C10,99 -10,99 -22,90Z" fill="#e4596b"/><path fill-rule="evenodd" d="M-124,0 C-134,-108 -76,-156 0,-156 C76,-156 134,-108 124,0 C122,64 96,132 0,140 C-96,132 -122,64 -124,0Z M0,-104 C-56,-104 -88,-66 -88,-6 C-88,56 -54,106 0,106 C54,106 88,56 88,-6 C88,-66 56,-104 0,-104Z" fill="url(#g39)"/><path d="M-96,-58 C-70,-120 60,-134 98,-60 M-104,44 C-78,112 -30,130 16,130 M-70,150 C-10,176 60,160 100,96" fill="none" stroke="#fff" stroke-width="5" opacity=".2" stroke-linecap="round"/></g></g><g transform="translate(925,436) scale(0.98)"><path d="M-30,80 h60 v60 q-30,26 -60,0Z" fill="#6d3d22"/><path d="M-190,420 C-186,220 -160,150 -72,130 C-40,150 40,150 72,130 C160,150 186,220 190,420Z" fill="url(#g46)"/><path d="M-72,130 C-60,120 -44,116 -34,116 L0,158 L-34,186 C-54,168 -68,150 -72,130Z M72,130 C60,120 44,116 34,116 L0,158 L34,186 C54,168 68,150 72,130Z" fill="#fff"/><path d="M0,158 V420" stroke="#000" stroke-opacity=".12" stroke-width="4"/><g transform="rotate(4)"><path d="M-112,-30 C-122,-110 -70,-146 0,-146 C70,-146 122,-110 112,-30 L108,60 L-108,60Z" fill="url(#g45)"/><ellipse cx="-122" cy="-30" rx="14" ry="16" fill="url(#g45)"/><ellipse cx="-119" cy="-5" rx="14" ry="16" fill="url(#g45)"/><ellipse cx="-122" cy="20" rx="14" ry="16" fill="url(#g45)"/><ellipse cx="-119" cy="45" rx="14" ry="16" fill="url(#g45)"/><ellipse cx="-122" cy="70" rx="14" ry="16" fill="url(#g45)"/><ellipse cx="-119" cy="95" rx="14" ry="16" fill="url(#g45)"/><ellipse cx="-122" cy="120" rx="14" ry="16" fill="url(#g45)"/><circle cx="-122" cy="150" r="11" fill="#ffb81c"/><circle cx="-122" cy="171" r="11" fill="#1b9aa0"/><ellipse cx="-101" cy="-30" rx="14" ry="16" fill="url(#g45)"/><ellipse cx="-98" cy="-5" rx="14" ry="16" fill="url(#g45)"/><ellipse cx="-101" cy="20" rx="14" ry="16" fill="url(#g45)"/><ellipse cx="-98" cy="45" rx="14" ry="16" fill="url(#g45)"/><ellipse cx="-101" cy="70" rx="14" ry="16" fill="url(#g45)"/><ellipse cx="-98" cy="95" rx="14" ry="16" fill="url(#g45)"/><ellipse cx="-101" cy="120" rx="14" ry="16" fill="url(#g45)"/><circle cx="-101" cy="150" r="11" fill="#1b9aa0"/><circle cx="-101" cy="171" r="11" fill="#ef4f6b"/><ellipse cx="101" cy="-30" rx="14" ry="16" fill="url(#g45)"/><ellipse cx="104" cy="-5" rx="14" ry="16" fill="url(#g45)"/><ellipse cx="101" cy="20" rx="14" ry="16" fill="url(#g45)"/><ellipse cx="104" cy="45" rx="14" ry="16" fill="url(#g45)"/><ellipse cx="101" cy="70" rx="14" ry="16" fill="url(#g45)"/><ellipse cx="104" cy="95" rx="14" ry="16" fill="url(#g45)"/><ellipse cx="101" cy="120" rx="14" ry="16" fill="url(#g45)"/><circle cx="101" cy="150" r="11" fill="#ef4f6b"/><circle cx="101" cy="171" r="11" fill="#ffb81c"/><ellipse cx="122" cy="-30" rx="14" ry="16" fill="url(#g45)"/><ellipse cx="125" cy="-5" rx="14" ry="16" fill="url(#g45)"/><ellipse cx="122" cy="20" rx="14" ry="16" fill="url(#g45)"/><ellipse cx="125" cy="45" rx="14" ry="16" fill="url(#g45)"/><ellipse cx="122" cy="70" rx="14" ry="16" fill="url(#g45)"/><ellipse cx="125" cy="95" rx="14" ry="16" fill="url(#g45)"/><ellipse cx="122" cy="120" rx="14" ry="16" fill="url(#g45)"/><circle cx="122" cy="150" r="11" fill="#ffb81c"/><circle cx="122" cy="171" r="11" fill="#1b9aa0"/><ellipse cx="-98" cy="4" rx="19" ry="27" fill="#6d3d22"/><ellipse cx="98" cy="4" rx="19" ry="27" fill="#6d3d22"/><path d="M0,-118 C66,-118 100,-72 100,-8 C100,58 58,112 0,112 C-58,112 -100,58 -100,-8 C-100,-72 -66,-118 0,-118Z" fill="url(#g47)"/><path d="M-92,40 C-70,96 -36,112 0,112 C46,112 84,80 97,22 C86,66 48,92 0,92 C-40,92 -74,74 -92,40Z" fill="#6d3d22" opacity=".45"/><ellipse cx="-62" cy="38" rx="22" ry="15" fill="#e2564a" opacity=".22"/><ellipse cx="62" cy="38" rx="22" ry="15" fill="#e2564a" opacity=".22"/><g transform="translate(-41,-10)"><ellipse rx="25" ry="29" fill="#fff"/><ellipse cy="-6" rx="25" ry="25" fill="#1b1020" opacity=".07"/>
+<circle cx="-6" cy="1" r="16.5" fill="url(#g49)"/><circle cx="-6" cy="1" r="8.5" fill="#0d0608"/><circle cx="0" cy="-6" r="5.4" fill="#fff"/><circle cx="-12" cy="7" r="2.4" fill="#fff" opacity=".7"/>
+<path d="M-27,-8 C-22,-34 22,-34 27,-8" fill="none" stroke="#160b0c" stroke-width="6.5" stroke-linecap="round"/></g><g transform="translate(41,-10)"><ellipse rx="25" ry="29" fill="#fff"/><ellipse cy="-6" rx="25" ry="25" fill="#1b1020" opacity=".07"/>
+<circle cx="-6" cy="1" r="16.5" fill="url(#g50)"/><circle cx="-6" cy="1" r="8.5" fill="#0d0608"/><circle cx="0" cy="-6" r="5.4" fill="#fff"/><circle cx="-12" cy="7" r="2.4" fill="#fff" opacity=".7"/>
+<path d="M-27,-8 C-22,-34 22,-34 27,-8" fill="none" stroke="#160b0c" stroke-width="6.5" stroke-linecap="round"/></g><path d="M-68,-18 l-11,-8 M-64,-27 l-9,-11 M68,-18 l11,-8 M64,-27 l9,-11" stroke="#160b0c" stroke-width="5" stroke-linecap="round"/><path d="M-68,-56 C-56,-70 -30,-70 -18,-58" fill="none" stroke="#160b0c" stroke-width="7" stroke-linecap="round"/><path d="M68,-56 C56,-70 30,-70 18,-58" fill="none" stroke="#160b0c" stroke-width="7" stroke-linecap="round"/><ellipse cx="0" cy="25" rx="17" ry="13" fill="url(#g48)"/><ellipse cx="-5" cy="20" rx="6" ry="4" fill="#fff" opacity=".28"/><path d="M-44,48 C-20,56 20,56 44,48 C42,84 22,98 0,98 C-22,98 -42,84 -44,48Z" fill="#5c1220"/><path d="M-40,50 C-20,57 20,57 40,50 C39,60 36,65 33,67 C14,72 -14,72 -33,67 C-36,65 -39,60 -40,50Z" fill="#fff"/><path d="M-22,90 C-12,78 12,78 22,90 C10,99 -10,99 -22,90Z" fill="#e4596b"/><path d="M-101,-10 C-112,-90 -64,-140 0,-140 C64,-140 112,-90 101,-10 C90,-62 52,-94 0,-84 C-52,-94 -90,-62 -101,-10Z" fill="url(#g45)"/><path d="M0,-140 L0,-85 M-30,-136 L-26,-88 M30,-136 L26,-88 M-60,-122 L-54,-82 M60,-122 L54,-82" stroke="#6b4c49" stroke-width="4" opacity=".65"/><g fill="#fff" fill-opacity=".14" stroke="#ef4f6b" stroke-width="8"><rect x="-79" y="-46" width="70" height="66" rx="34"/><rect x="9" y="-46" width="70" height="66" rx="34"/></g><path d="M-9,-20 Q0,-28 9,-20 M-79,-24 L-99,-16 M79,-24 L99,-16" fill="none" stroke="#ef4f6b" stroke-width="8" stroke-linecap="round"/><path d="M-68,-30 l14,-9 M20,-30 l14,-9" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".65"/></g></g><g transform="rotate(-2 690 520)"><rect x="566" y="372" width="250" height="300" rx="7" fill="#1d1b3a" opacity=".16"/><rect x="560" y="364" width="250" height="300" rx="7" fill="#fff"/><image href="images/bulletin.webp" x="562" y="366" width="246" height="262"/></g><g transform="translate(560,486) scale(1,1)"><rect x="-14" y="0" width="50" height="24" rx="12" fill="url(#g51)" stroke="#a9683d" stroke-opacity=".45" stroke-width="2"/><rect x="-14" y="25" width="50" height="24" rx="12" fill="url(#g51)" stroke="#a9683d" stroke-opacity=".45" stroke-width="2"/><rect x="-14" y="50" width="50" height="24" rx="12" fill="url(#g51)" stroke="#a9683d" stroke-opacity=".45" stroke-width="2"/><rect x="-14" y="75" width="43" height="24" rx="12" fill="url(#g51)" stroke="#a9683d" stroke-opacity=".45" stroke-width="2"/></g><g transform="translate(814,474) scale(-1,1)"><rect x="-14" y="0" width="50" height="24" rx="12" fill="url(#g52)" stroke="#6d3d22" stroke-opacity=".45" stroke-width="2"/><rect x="-14" y="25" width="50" height="24" rx="12" fill="url(#g52)" stroke="#6d3d22" stroke-opacity=".45" stroke-width="2"/><rect x="-14" y="50" width="50" height="24" rx="12" fill="url(#g52)" stroke="#6d3d22" stroke-opacity=".45" stroke-width="2"/><rect x="-14" y="75" width="43" height="24" rx="12" fill="url(#g52)" stroke="#6d3d22" stroke-opacity=".45" stroke-width="2"/></g></svg>
+</div>
+<main id="contenu">
+<section id="logiciel">
+  <h2>Voici le logiciel, tel que vous l'aurez</h2>
+  <div class="onglets" role="tablist" aria-label="Pages du logiciel"><button role="tab" id="t-accueil" aria-controls="vue" aria-selected="true" data-img="images/accueil.webp" data-texte="Le nombre d'élèves, l'argent encaissé et les impayés, dès l'ouverture." >Accueil</button><button role="tab" id="t-notes" aria-controls="vue" aria-selected="false" data-img="images/notes.webp" data-texte="Vous tapez les notes de la classe. La moyenne se calcule en même temps." tabindex=-1>Notes</button><button role="tab" id="t-bulletins" aria-controls="vue" aria-selected="false" data-img="images/bulletins.webp" data-texte="Le rang, la mention et l'appréciation sont prêts. Vous ajoutez les absences et vous imprimez." tabindex=-1>Bulletins</button><button role="tab" id="t-situation" aria-controls="vue" aria-selected="false" data-img="images/situation.webp" data-texte="Qui a payé, combien, et combien il reste. Élève par élève." tabindex=-1>Paiements</button></div>
+  <figure id="vue" role="tabpanel" aria-labelledby="t-accueil"><img src="images/accueil.webp" alt="Page Accueil du logiciel" width="1760" height="1100" loading="lazy"><figcaption>Le nombre d'élèves, l'argent encaissé et les impayés, dès l'ouverture.</figcaption></figure>
+  <p class="exemple">Images du vrai logiciel, avec une école et des élèves d'exemple.</p>
+</section>
+<section class="duo">
+  <div><h2>Le bulletin se remplit tout seul</h2>
+  <p>Vous entrez les notes. ÉcolePro applique les coefficients, calcule la moyenne et le rang, puis propose la mention et l'appréciation.</p>
+  <p>Vous relisez, vous corrigez si besoin, et vous imprimez toute la classe d'un coup. Votre logo et votre couleur sont dessus.</p></div>
+  <img class="papier" src="images/bulletin.webp" alt="Exemple de bulletin imprimé" width="1590" height="1692" loading="lazy">
+</section>
+<section class="duo inverse">
+  <div><h2>Chaque franc a son reçu</h2>
+  <p>Un parent paie ? Vous enregistrez le montant et le reçu numéroté sort, avec la somme en lettres et le reste à payer.</p>
+  <p>Un paiement enregistré ne peut pas être modifié en cachette. On peut seulement l'annuler, avec un motif.</p></div>
+  <img class="papier" src="images/recu.webp" alt="Exemple de reçu de paiement" width="1280" height="1342" loading="lazy">
+</section>
+<section id="etapes" class="etapes">
+  <h2>Prêt en trois étapes</h2>
+  <ol><li><h3>Installez</h3><p>Téléchargez le logiciel sur le PC de l'école et créez votre compte de directeur.</p></li>
+  <li><h3>Inscrivez</h3><p>Ajoutez vos classes, vos matières et vos élèves. Une liste Excel (CSV) peut aussi être importée.</p></li>
+  <li><h3>Imprimez</h3><p>Encaissez, tapez les notes, puis sortez les reçus et les bulletins.</p></li></ol>
+</section>
+<section id="tarifs">
+  <h2>Un prix selon la taille de votre école</h2>
+  <p class="sous">Toutes les fonctions sont comprises, quel que soit le tarif.</p>
+  <div class="tarifs"><div><h3>Starter</h3><p>Jusqu'à 200 élèves</p><p class="prix">10 000 <span>FCFA par mois</span></p></div><div><h3>Pro</h3><p>Jusqu'à 1 000 élèves</p><p class="prix">15 000 <span>FCFA par mois</span></p></div><div><h3>Premium</h3><p>Plus de 1 000 élèves</p><p class="prix">20 000 <span>FCFA par mois</span></p></div></div>
+  <p class="centre"><a class="btn" href="/telecharger">Essayer 15 jours gratuitement</a></p>
+</section>
+<section id="questions" class="questions">
+  <h2>Vos questions</h2>
+  <details><summary>Faut-il Internet ?</summary><p>Seulement pour télécharger le logiciel. Ensuite, tout marche sans connexion.</p></details><details><summary>Où sont mes données ?</summary><p>Sur l'ordinateur de votre école. Le logiciel en fait une copie chaque jour, dans vos Documents. Pensez à la copier aussi sur une clé USB.</p></details><details><summary>Que se passe-t-il après les 15 jours ?</summary><p>Vos données restent visibles, mais vous ne pouvez plus rien ajouter. Avec une clé de licence, tout se débloque.</p></details><details><summary>Le caissier peut-il voir les notes ?</summary><p>Non, sauf si vous l'autorisez. Chaque personne a son compte, et le directeur choisit ce qu'elle peut faire.</p></details><details><summary>Windows affiche un avertissement. Est-ce normal ?</summary><p>Oui, pour un nouveau logiciel. Si vous l'avez téléchargé sur ce site, cliquez sur « Informations complémentaires », puis « Exécuter quand même ».</p></details>
+</section>
+</main>
+<footer id="contact">
+  <h2>Une question avant de commencer ?</h2>
+  <p>Écrivez-nous à <a href="mailto:contact@ecolepro.africa">contact@ecolepro.africa</a>. Nous sommes à Niamey.</p>
+  <a class="btn blanc" href="/telecharger"><svg class="win" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M1 3.2 8.6 2v7.3H1zm8.8-1.4L19 .4v8.9H9.8zM1 10.7h7.6V18L1 16.8zm8.8 0H19v8.9l-9.2-1.4z"/></svg>Télécharger pour Windows</a>
+  <p class="fin">© 2026 ÉcolePro</p>
+</footer>
+<script src="script.js"></script>
 </body>
-
 </html>
